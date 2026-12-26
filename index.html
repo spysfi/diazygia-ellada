@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Διαζύγια στην Ελλάδα vs ΗΠΑ (Όλες οι Δεκαετίες) — Δημογραφική Ανάλυση</title>
+<title>Διαζύγια στην Ελλάδα vs ΗΠΑ (1970s–2010s) — Πλήρης Ανάλυση & Γενική Τάση</title>
 <style>
   :root {
     --bg: #f8fafc;
@@ -72,6 +72,58 @@
     color: var(--muted);
     font-size: 0.95rem;
     margin-bottom: 20px;
+  }
+  .trend-banner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 720px) {
+    .trend-banner { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: 1fr; }
+    h1 { font-size: 1.5rem; }
+  }
+  .trend-card {
+    border-radius: 12px;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+  }
+  .trend-gr {
+    background: #fef2f2;
+    border-left: 5px solid #dc2626;
+  }
+  .trend-us {
+    background: #f0fdf4;
+    border-left: 5px solid #16a34a;
+  }
+  .trend-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .trend-title {
+    font-weight: 800;
+    font-size: 1.05rem;
+  }
+  .trend-arrow {
+    font-weight: 800;
+    font-size: 0.85rem;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .trend-gr .trend-arrow {
+    background: #fee2e2;
+    color: #b91c1c;
+  }
+  .trend-us .trend-arrow {
+    background: #dcfce7;
+    color: #15803d;
+  }
+  .trend-card p {
+    font-size: 0.92rem;
+    color: #334155;
   }
   .controls {
     display: flex;
@@ -195,10 +247,6 @@
     grid-template-columns: 1fr 1fr;
     gap: 20px;
   }
-  @media (max-width: 720px) {
-    .grid-2 { grid-template-columns: 1fr; }
-    h1 { font-size: 1.5rem; }
-  }
   .explain-box {
     background: #f8fafc;
     border-left: 4px solid var(--accent);
@@ -268,10 +316,31 @@
     </p>
   </header>
 
+  <section class="trend-banner">
+    <div class="trend-card trend-gr">
+      <div class="trend-header">
+        <span class="trend-title">🇬🇷 Γενική Τάση: Ελλάδα</span>
+        <span class="trend-arrow">↗ Συνεχής Άνοδος (10% → ~30%)</span>
+      </div>
+      <p>
+        Τα διαζύγια <strong>τριπλασιάστηκαν</strong> μέσα σε 3 δεκαετίες. Η Ελλάδα ξεκίνησε από πολύ χαμηλά επίπεδα (10% στους γάμους του 1972) και, μετά τη θέσπιση του συναινετικού διαζυγίου το 1983 και την οικονομική ανεξαρτησία των γυναικών, συνέκλινε με τα ευρωπαϊκά πρότυπα (~30% στα τέλη '90).
+      </p>
+    </div>
+    <div class="trend-card trend-us">
+      <div class="trend-header">
+        <span class="trend-title">🇺🇸 Γενική Τάση: ΗΠΑ</span>
+        <span class="trend-arrow">↘ Σταθερή Πτώση (51% → ~34%)</span>
+      </div>
+      <p>
+        Οι ΗΠΑ βίωσαν την «έκρηξη» των διαζυγίων πολύ νωρίτερα (δεκαετία 1970, όπου 1 στους 2 γάμους χώριζε). Έκτοτε, η τάση <strong>αντιστράφηκε</strong>: οι νεότερες γενιές (2000s &amp; 2010s) παντρεύονται σε μεγαλύτερη ηλικία και πιο επιλεκτικά, ρίχνοντας τα διαζύγια σε χαμηλό 60ετίας.
+      </p>
+    </div>
+  </section>
+
   <section class="card">
-    <h2>Διαδραστικό Διάγραμμα Αθροιστικής Πιθανότητας Διαζυγίου</h2>
+    <h2>1. Διάγραμμα Αθροιστικής Πιθανότητας Διαζυγίου (Ανά Έτος Γάμου)</h2>
     <p class="card-desc">
-      Κάθε καμπύλη δείχνει το <strong>συνολικό (αθροιστικό) ποσοστό</strong> των ζευγαριών μιας δεκαετίας γάμων που έχουν χωρίσει μέχρι το αντίστοιχο έτος διάρκειας του γάμου. Χρησιμοποιήστε το ρυθμιστικό ή πατήστε πάνω σε οποιαδήποτε δεκαετία για να τη δείτε μεμονωμένα ή συγκριτικά.
+      Κάθε καμπύλη δείχνει το <strong>συνολικό ποσοστό</strong> των ζευγαριών μιας δεκαετίας γάμων που έχουν χωρίσει μέχρι το αντίστοιχο έτος διάρκειας του γάμου. Χρησιμοποιήστε το ρυθμιστικό ή τα φίλτρα δεκαετιών για σύγκριση.
     </p>
 
     <div class="controls">
@@ -299,16 +368,26 @@
   </section>
 
   <section class="card">
-    <h2>Τι ακριβώς δείχνει το διάγραμμα; (Απλή Εξήγηση)</h2>
+    <h2>2. Γράφημα Γενικής Τάσης ανά Δεκαετία Γάμου (1970s → 2010s)</h2>
+    <p class="card-desc">
+      Εδώ φαίνεται καθαρά η <strong>σύγκλιση και η αντιστροφή των δύο χωρών</strong> από δεκαετία σε δεκαετία: η κόκκινη γραμμή της Ελλάδας ανεβαίνει σταθερά, ενώ η πράσινη γραμμή των ΗΠΑ κατηφορίζει (ποσοστό διαζυγίων στα 10 πρώτα έτη γάμου vs τελικό ποσοστό γενιάς).
+    </p>
+    <div class="chart-wrapper">
+      <svg id="trendSvg" viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3. Τι ακριβώς δείχνουν τα διαγράμματα; (Απλή Εξήγηση)</h2>
     <div class="grid-2" style="margin-top:16px;">
       <div class="explain-box">
-        <h3>1. Γιατί οι νεότερες καμπύλες των ΗΠΑ σταματούν νωρίτερα;</h3>
+        <h3>Γιατί οι νεότερες καμπύλες των ΗΠΑ σταματούν νωρίτερα;</h3>
         <p>
           Όσοι παντρεύτηκαν τη δεκαετία του <strong>2000</strong> έχουν συμπληρώσει μέχρι σήμερα περίπου 15–25 χρόνια γάμου, ενώ όσοι παντρεύτηκαν τη δεκαετία του <strong>2010</strong> έχουν συμπληρώσει 10–15 χρόνια. Γι' αυτό οι καμπύλες τους σταματούν εκεί που φτάνουν τα πραγματικά δεδομένα (π.χ. 18% στα 10 χρόνια για τα 2010s έναντι 30% στα 10 χρόνια για τα 1970s).
         </p>
       </div>
       <div class="explain-box">
-        <h3>2. Γιατί στην Ελλάδα δεν έχουμε ακόμη καμπύλες 2000s &amp; 2010s;</h3>
+        <h3>Γιατί στην Ελλάδα δεν έχουμε ακόμη καμπύλες 2000s &amp; 2010s;</h3>
         <p>
           Η δημογραφική μελέτη του Γ. Κοντογιάννη (2022) υπολογίζει την <em>οριστική ένταση διαζυγίου</em> ανά γενιά γάμων: τα νούμερα έχουν κλειδώσει για τους γάμους του <strong>1972 (10%)</strong> και των <strong>τελών του 1980 (17%)</strong>, ενώ για τα <strong>τέλη του 1990</strong> η προβολή δείχνει <strong>~30%</strong>.
         </p>
@@ -317,11 +396,7 @@
   </section>
 
   <section class="card">
-    <h2>Ελλάδα vs ΗΠΑ ανά Δεκαετία (1970s – 2010s)</h2>
-    <p class="card-desc">
-      Σύγκριση της εξέλιξης από δεκαετία σε δεκαετία: η Ελλάδα κινήθηκε ανοδικά καθώς εκσυγχρονιζόταν το οικογενειακό δίκαιο, ενώ οι ΗΠΑ κατέγραψαν σταθερή πτώση μετά την κορύφωση των 1970s–1980s.
-    </p>
-
+    <h2>4. Αναλυτικός Πίνακας: Ελλάδα vs ΗΠΑ ανά Δεκαετία</h2>
     <table>
       <thead>
         <tr>
@@ -348,12 +423,12 @@
         </tr>
         <tr>
           <td><strong>Δεκαετία 2000</strong></td>
-          <td><em>Σε εξέλιξη (δεν έχει ολοκληρωθεί ο κύκλος στη μελέτη).</em></td>
+          <td><em>Δεν έχει ολοκληρωθεί ο κύκλος στη μελέτη.</em></td>
           <td><strong>~40%</strong> (προβολή). Επιστροφή στα επίπεδα σταθερότητας της δεκαετίας του 1960.</td>
         </tr>
         <tr>
           <td><strong>Δεκαετία 2010</strong></td>
-          <td><em>Σε εξέλιξη.</em></td>
+          <td><em>Δεν έχει ολοκληρωθεί ο κύκλος στη μελέτη.</em></td>
           <td><strong>~18% στα 10 έτη</strong> (έναντι 30% στα '70s). <span class="tag-down">Ιστορικό χαμηλό 60ετίας</span>.</td>
         </tr>
       </tbody>
@@ -382,7 +457,6 @@
   }
 
   const series = [
-    // Greece (Solid lines)
     {
       id: 'gr90',
       group: 'gr',
@@ -416,7 +490,6 @@
       width: 3.0,
       fn: (y) => curveValue(y, 10.0, 13.0, 0.16, 45)
     },
-    // USA (Dashed lines - All decades from IFS)
     {
       id: 'us70',
       group: 'us',
@@ -530,7 +603,6 @@
 
     let html = '';
 
-    // Grid lines Y
     const stepY = hasUS ? 10 : 5;
     for (let v = 0; v <= maxY; v += stepY) {
       const y = yPos(v);
@@ -538,40 +610,35 @@
       html += `<text x="${padL - 10}" y="${y + 4}" text-anchor="end" font-size="12" fill="#64748b">${v}%</text>`;
     }
 
-    // Grid lines X
     [1, 5, 10, 15, 20, 25, 30, 35, 40, 45].forEach(yr => {
       const x = xPos(yr);
       html += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + plotH}" stroke="#f1f5f9" stroke-width="1"/>`;
       html += `<text x="${x}" y="${padT + plotH + 20}" text-anchor="middle" font-size="12" fill="#64748b">${yr}</text>`;
     });
 
-    // Axis titles
     html += `<text x="${padL + plotW / 2}" y="${H - 10}" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Έτη διάρκειας γάμου</text>`;
     html += `<text x="16" y="${padT + plotH / 2}" text-anchor="middle" font-size="13" font-weight="700" fill="#334155" transform="rotate(-90 16 ${padT + plotH / 2})">Αθροιστικό ποσοστό διαζυγίων (%)</text>`;
 
-    // Vertical marker line for selected year
     const selX = xPos(state.selectedYear);
     html += `<line x1="${selX}" y1="${padT}" x2="${selX}" y2="${padT + plotH}" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4 4"/>`;
 
-    // Collect end labels to prevent vertical overlap
     let endLabels = [];
 
     activeSeries.forEach(s => {
       let d = '';
-      let lastX = 0, lastY = 0, lastVal = 0;
+      let lastX = 0, lastY = 0;
       for (let yr = 1; yr <= 45; yr++) {
         const val = s.fn(yr);
         if (val === null) break;
         const x = xPos(yr);
         const y = yPos(val);
         d += (yr === 1 ? `M ${x} ${y}` : ` L ${x} ${y}`);
-        lastX = x; lastY = y; lastVal = val;
+        lastX = x; lastY = y;
       }
       const dashAttr = s.dashed ? 'stroke-dasharray="6 4"' : '';
       html += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.width}" ${dashAttr} stroke-linecap="round"/>`;
       endLabels.push({ x: lastX + 7, y: lastY + 4, text: `${s.shortLabel}`, color: s.color });
 
-      // Point at selected year
       const curVal = s.fn(state.selectedYear);
       if (curVal !== null) {
         const cy = yPos(curVal);
@@ -579,7 +646,6 @@
       }
     });
 
-    // Simple collision avoidance for labels that share similar X and Y
     endLabels.sort((a, b) => a.y - b.y);
     for (let i = 1; i < endLabels.length; i++) {
       if (Math.abs(endLabels[i].x - endLabels[i - 1].x) < 95 && (endLabels[i].y - endLabels[i - 1].y) < 14) {
@@ -592,7 +658,6 @@
 
     svg.innerHTML = html;
 
-    // Update readout cards
     const grid = document.getElementById('readoutGrid');
     grid.innerHTML = activeSeries.map(s => {
       const val = s.fn(state.selectedYear);
@@ -606,8 +671,83 @@
     }).join('');
   }
 
+  function renderTrendChart() {
+    const svg = document.getElementById('trendSvg');
+    const W = 900, H = 320;
+    const padL = 65, padR = 65, padT = 35, padB = 55;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const maxY = 60;
+
+    const decades = ['1970s', '1980s', '1990s', '2000s', '2010s'];
+    const grFinal = [10, 17, 30, null, null];
+    const usFinal = [51, 49, 47, 40, 34];
+
+    const xPos = (i) => padL + (i / (decades.length - 1)) * plotW;
+    const yPos = (v) => padT + plotH - (v / maxY) * plotH;
+
+    let html = '';
+
+    for (let v = 0; v <= maxY; v += 10) {
+      const y = yPos(v);
+      html += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+      html += `<text x="${padL - 10}" y="${y + 4}" text-anchor="end" font-size="12" fill="#64748b">${v}%</text>`;
+    }
+
+    decades.forEach((dec, i) => {
+      const x = xPos(i);
+      html += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + plotH}" stroke="#f1f5f9" stroke-width="1"/>`;
+      html += `<text x="${x}" y="${padT + plotH + 22}" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">${dec}</text>`;
+    });
+
+    html += `<text x="${padL + plotW / 2}" y="${H - 10}" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Δεκαετία τέλεσης γάμου</text>`;
+    html += `<text x="18" y="${padT + plotH / 2}" text-anchor="middle" font-size="13" font-weight="700" fill="#334155" transform="rotate(-90 18 ${padT + plotH / 2})">Συνολικό ποσοστό διαζυγίων (%)</text>`;
+
+    // US Trend line
+    let usPath = '';
+    usFinal.forEach((val, i) => {
+      const x = xPos(i), y = yPos(val);
+      usPath += (i === 0 ? `M ${x} ${y}` : ` L ${x} ${y}`);
+    });
+    html += `<path d="${usPath}" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>`;
+    usFinal.forEach((val, i) => {
+      const x = xPos(i), y = yPos(val);
+      const isProj = i >= 3;
+      html += `<circle cx="${x}" cy="${y}" r="6.5" fill="${isProj ? '#ffffff' : '#16a34a'}" stroke="#16a34a" stroke-width="3"/>`;
+      html += `<text x="${x}" y="${y - 12}" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">${val}%${isProj ? '*' : ''}</text>`;
+    });
+
+    // GR Trend line
+    let grPath = '';
+    grFinal.forEach((val, i) => {
+      if (val === null) return;
+      const x = xPos(i), y = yPos(val);
+      grPath += (i === 0 ? `M ${x} ${y}` : ` L ${x} ${y}`);
+    });
+    html += `<path d="${grPath}" fill="none" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>`;
+    grFinal.forEach((val, i) => {
+      if (val === null) return;
+      const x = xPos(i), y = yPos(val);
+      const isProj = i === 2;
+      html += `<circle cx="${x}" cy="${y}" r="6.5" fill="${isProj ? '#ffffff' : '#dc2626'}" stroke="#dc2626" stroke-width="3"/>`;
+      html += `<text x="${x}" y="${y + 22}" text-anchor="middle" font-size="12" font-weight="800" fill="#b91c1c">${val}%${isProj ? '*' : ''}</text>`;
+    });
+
+    // Legend box top-right
+    html += `
+      <rect x="${W - padR - 235}" y="${padT + 6}" width="225" height="58" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+      <line x1="${W - padR - 220}" y1="${padT + 24}" x2="${W - padR - 195}" y2="${padT + 24}" stroke="#16a34a" stroke-width="4"/>
+      <text x="${W - padR - 188}" y="${padT + 28}" font-size="12" font-weight="700" fill="#0f172a">ΗΠΑ (Πτωτική τάση)</text>
+      <line x1="${W - padR - 220}" y1="${padT + 46}" x2="${W - padR - 195}" y2="${padT + 46}" stroke="#dc2626" stroke-width="4"/>
+      <text x="${W - padR - 188}" y="${padT + 50}" font-size="12" font-weight="700" fill="#0f172a">Ελλάδα (Ανοδική τάση)</text>
+    `;
+
+    svg.innerHTML = html;
+  }
+
   renderChips();
   updateChart();
+  renderTrendChart();
 </script>
 </body>
 </html>
