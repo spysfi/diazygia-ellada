@@ -391,7 +391,7 @@
         <span class="trend-arrow">↗ Άνοδος &amp; Σύγκλιση (10% → ~30%)</span>
       </div>
       <p>
-        Ξεκίνησε το 1972 πολύ χαμηλότερα από τον ευρωπαϊκό μέσο όρο (10% έναντι ~20% στην ΕΕ). Μετά το συναινετικό διαζύγιο (1983), τριπλασίασε το ποσοστό της φτάνοντας το ~30% στα τέλη '90.
+        Ξεκίνησε το 1972 πολύ χαμηλότερα από τον ευρωπαϊκό μέσο όρο (10% έναντι ~20% στην ΕΕ). Μετά το συναινετικό διαζύγιο (1983), τριπλασίασε το ποσοστό της εκτιμώμενη στο ~30% για τα τέλη '90.
       </p>
     </div>
     <div class="trend-card trend-eu">
@@ -417,7 +417,7 @@
   <section class="card">
     <h2>1. Διάγραμμα Αθροιστικής Πιθανότητας Διαζυγίου (Ανά Έτος Γάμου)</h2>
     <p class="card-desc">
-      Εξ ορισμού εμφανίζονται οι <strong>καμπύλες-ορόσημα</strong> (1970s &amp; νεότερες γενιές). Μπορείτε να ενεργοποιήσετε από τα κουμπιά επιλογής και τις δεκαετίες <strong>ΗΠΑ 1950s &amp; 1960s</strong> καθώς και όλες τις ενδιάμεσες δεκαετίες.
+      Κάθε καμπύλη σταματά στα <strong>πραγματικά έτη διάρκειας</strong> που έχει συμπληρώσει η αντίστοιχη γενιά γάμων μέχρι σήμερα (π.χ. 45 έτη για το 1970s, 35 έτη για το 1980s, 27 έτη για τα τέλη 1990s). Ενεργοποιήστε και τις δεκαετίες <strong>ΗΠΑ 1950s–1960s</strong> ή τις ενδιάμεσες γενιές από τα φίλτρα.
     </p>
 
     <div class="controls">
@@ -544,7 +544,7 @@
           </tr>
           <tr>
             <td><strong>1990s</strong></td>
-            <td><strong>~30%</strong> (τέλη '90). <span class="tag-up">Τριπλασιασμός</span> από το 1972.</td>
+            <td><strong>~30%</strong> (τέλη '90, προβολή). <span class="tag-up">Τριπλασιασμός</span> από το 1972.</td>
             <td><strong>~39%</strong>. Σταδιακή σύγκλιση Βορρά και Νότου.</td>
             <td><strong>~47%</strong>. Έναρξη σταδιακής υποχώρησης.</td>
           </tr>
@@ -595,22 +595,22 @@
   }
 
   var series = [
-    // GREECE (Blue shades - Solid lines)
-    { id: 'gr90', group: 'gr', defaultOn: true, active: true, label: 'Ελλάδα: Τέλη 1990 (~30%)', shortLabel: 'ΕΛ 1990s (30%)', mobileLabel: 'ΕΛ 90s', color: '#1d4ed8', dash: '', width: 3.6, fn: function(y) { return curveValue(y, 30.0, 12.5, 0.17, 45); } },
-    { id: 'gr80', group: 'gr', defaultOn: false, active: false, label: 'Ελλάδα: Τέλη 1980 (17%)', shortLabel: 'ΕΛ 1980s (17%)', mobileLabel: 'ΕΛ 80s', color: '#0284c7', dash: '', width: 3.1, fn: function(y) { return curveValue(y, 17.0, 12.0, 0.17, 45); } },
+    // GREECE (Realistic observation caps: 1972 -> 45 yrs, late 1980s -> 35 yrs, late 1990s -> 27 yrs)
+    { id: 'gr90', group: 'gr', defaultOn: true, active: true, label: 'Ελλάδα: Τέλη 1990 (~30% προβ.)', shortLabel: 'ΕΛ 1990s', mobileLabel: 'ΕΛ 90s', color: '#1d4ed8', dash: '', width: 3.6, fn: function(y) { return curveValue(y, 30.0, 12.5, 0.17, 27); } },
+    { id: 'gr80', group: 'gr', defaultOn: false, active: false, label: 'Ελλάδα: Τέλη 1980 (17%)', shortLabel: 'ΕΛ 1980s', mobileLabel: 'ΕΛ 80s', color: '#0284c7', dash: '', width: 3.1, fn: function(y) { return curveValue(y, 17.0, 12.0, 0.17, 35); } },
     { id: 'gr70', group: 'gr', defaultOn: true, active: true, label: 'Ελλάδα: Γάμοι 1972 (10%)', shortLabel: 'ΕΛ 1972 (10%)', mobileLabel: 'ΕΛ 72', color: '#60a5fa', dash: '', width: 3.2, fn: function(y) { return curveValue(y, 10.0, 13.0, 0.16, 45); } },
-    // EU AVERAGE (Green shades - Dotted lines)
-    { id: 'eu10', group: 'eu', defaultOn: true, active: true, label: 'Ε.Ε. (Μ.Ο.): 2010s (~17% στα 10 έτη)', shortLabel: 'ΕΕ 2010s', mobileLabel: 'ΕΕ 10s', color: '#15803d', dash: '2 4', width: 3.4, fn: function(y) { return curveValue(y, 40.0, 11.8, 0.165, 13); } },
-    { id: 'eu90', group: 'eu', defaultOn: false, active: false, label: 'Ε.Ε. (Μ.Ο.): 1990s (~39%)', shortLabel: 'ΕΕ 1990s (39%)', mobileLabel: 'ΕΕ 90s', color: '#16a34a', dash: '2 4', width: 2.8, fn: function(y) { return curveValue(y, 39.0, 11.5, 0.165, 32); } },
+    // EU AVERAGE (Realistic observation caps: 1970s -> 45 yrs, 1990s -> 30 yrs, 2010s -> 14 yrs)
+    { id: 'eu10', group: 'eu', defaultOn: true, active: true, label: 'Ε.Ε. (Μ.Ο.): 2010s (~17% στα 10 έτη)', shortLabel: 'ΕΕ 2010s', mobileLabel: 'ΕΕ 10s', color: '#15803d', dash: '2 4', width: 3.4, fn: function(y) { return curveValue(y, 40.0, 11.8, 0.165, 14); } },
+    { id: 'eu90', group: 'eu', defaultOn: false, active: false, label: 'Ε.Ε. (Μ.Ο.): 1990s (~39%)', shortLabel: 'ΕΕ 1990s', mobileLabel: 'ΕΕ 90s', color: '#16a34a', dash: '2 4', width: 2.8, fn: function(y) { return curveValue(y, 39.0, 11.5, 0.165, 30); } },
     { id: 'eu70', group: 'eu', defaultOn: true, active: true, label: 'Ε.Ε. (Μ.Ο.): 1970s (~20%)', shortLabel: 'ΕΕ 1970s (20%)', mobileLabel: 'ΕΕ 70s', color: '#4ade80', dash: '2 4', width: 3.2, fn: function(y) { return curveValue(y, 20.0, 12.2, 0.16, 45); } },
-    // USA (Red shades - Dashed lines, including 1950s & 1960s off by default)
+    // USA (Realistic observation caps matching IFS SIPP chart)
     { id: 'us50', group: 'us', defaultOn: false, active: false, label: 'ΗΠΑ: 1950s (~30%)', shortLabel: 'ΗΠΑ 1950s (30%)', mobileLabel: 'ΗΠΑ 50s', color: '#fda4af', dash: '7 4', width: 2.5, fn: function(y) { return curveValue(y, 30.0, 12.5, 0.15, 45); } },
     { id: 'us60', group: 'us', defaultOn: false, active: false, label: 'ΗΠΑ: 1960s (~42%)', shortLabel: 'ΗΠΑ 1960s (42%)', mobileLabel: 'ΗΠΑ 60s', color: '#fb7185', dash: '7 4', width: 2.5, fn: function(y) { return curveValue(y, 42.0, 11.5, 0.155, 45); } },
     { id: 'us70', group: 'us', defaultOn: true, active: true, label: 'ΗΠΑ: 1970s (~51%)', shortLabel: 'ΗΠΑ 1970s (51%)', mobileLabel: 'ΗΠΑ 70s', color: '#991b1b', dash: '7 4', width: 2.8, fn: function(y) { return curveValue(y, 51.0, 10.5, 0.16, 45); } },
-    { id: 'us80', group: 'us', defaultOn: false, active: false, label: 'ΗΠΑ: 1980s (~49%)', shortLabel: 'ΗΠΑ 1980s (49%)', mobileLabel: 'ΗΠΑ 80s', color: '#dc2626', dash: '7 4', width: 2.4, fn: function(y) { return curveValue(y, 49.0, 10.8, 0.16, 40); } },
-    { id: 'us90', group: 'us', defaultOn: false, active: false, label: 'ΗΠΑ: 1990s (~47%)', shortLabel: 'ΗΠΑ 1990s (47%)', mobileLabel: 'ΗΠΑ 90s', color: '#ef4444', dash: '7 4', width: 2.4, fn: function(y) { return curveValue(y, 47.0, 11.0, 0.16, 32); } },
+    { id: 'us80', group: 'us', defaultOn: false, active: false, label: 'ΗΠΑ: 1980s (~49%)', shortLabel: 'ΗΠΑ 1980s', mobileLabel: 'ΗΠΑ 80s', color: '#dc2626', dash: '7 4', width: 2.4, fn: function(y) { return curveValue(y, 49.0, 10.8, 0.16, 38); } },
+    { id: 'us90', group: 'us', defaultOn: false, active: false, label: 'ΗΠΑ: 1990s (~47%)', shortLabel: 'ΗΠΑ 1990s', mobileLabel: 'ΗΠΑ 90s', color: '#ef4444', dash: '7 4', width: 2.4, fn: function(y) { return curveValue(y, 47.0, 11.0, 0.16, 30); } },
     { id: 'us00', group: 'us', defaultOn: false, active: false, label: 'ΗΠΑ: 2000s (~40% προβ.)', shortLabel: 'ΗΠΑ 2000s', mobileLabel: 'ΗΠΑ 00s', color: '#f87171', dash: '7 4', width: 2.5, fn: function(y) { return curveValue(y, 40.0, 11.2, 0.165, 22); } },
-    { id: 'us10', group: 'us', defaultOn: true, active: true, label: 'ΗΠΑ: 2010s (~18% στα 10 έτη)', shortLabel: 'ΗΠΑ 2010s', mobileLabel: 'ΗΠΑ 10s', color: '#e11d48', dash: '7 4', width: 3.2, fn: function(y) { return curveValue(y, 33.5, 11.5, 0.17, 13); } }
+    { id: 'us10', group: 'us', defaultOn: true, active: true, label: 'ΗΠΑ: 2010s (~18% στα 10 έτη)', shortLabel: 'ΗΠΑ 2010s', mobileLabel: 'ΗΠΑ 10s', color: '#e11d48', dash: '7 4', width: 3.2, fn: function(y) { return curveValue(y, 33.5, 11.5, 0.17, 14); } }
   ];
 
   function applyDefaultPreset() {
@@ -810,8 +810,8 @@
     for (var r = 0; r < activeSeries.length; r++) {
       var rs = activeSeries[r];
       var rval = rs.fn(state.selectedYear);
-      var display = rval !== null ? rval + '%' : 'Δεν υπάρχουν ακόμη στοιχεία';
-      var fSize = rval !== null ? '1.2rem' : '0.86rem';
+      var display = rval !== null ? rval + '%' : 'Δεν έχουν συμπληρωθεί ακόμη';
+      var fSize = rval !== null ? '1.2rem' : '0.84rem';
       gridHtml += '<div class="readout-item" style="border-top: 3px solid ' + rs.color + '">' +
                     '<div class="readout-label">' + rs.label + '</div>' +
                     '<div class="readout-val" style="color:' + rs.color + '; font-size:' + fSize + '">' + display + '</div>' +
