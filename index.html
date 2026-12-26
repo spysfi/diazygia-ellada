@@ -325,7 +325,7 @@
       <div class="chip-bar" id="chip-container"></div>
 
       <div class="chart-wrapper">
-        <svg id="cohort-chart" viewBox="0 0 920 440" role="img" aria-label="Διάγραμμα αθροιστικής πιθανότητας διαζυγίου Ελλάδα vs ΗΠΑ"></svg>
+        <svg id="cohort-chart" viewBox="0 0 920 450" role="img" aria-label="Διάγραμμα αθροιστικής πιθανότητας διαζυγίου Ελλάδα vs ΗΠΑ"></svg>
       </div>
 
       <div class="legend-footer">
@@ -341,7 +341,7 @@
       <p class="card-subtitle">Η συνολική εικόνα από δεκαετία σε δεκαετία: η <strong>Ελλάδα</strong> (μπλε) συγκλίνει ανοδικά προς τον μέσο όρο της <strong>Ευρωπαϊκής Ένωσης</strong> (πράσινο), ενώ οι <strong>ΗΠΑ</strong> (κόκκινο) επιστρέφουν στα επίπεδα της δεκαετίας του 1950–1960.</p>
 
       <div class="chart-wrapper">
-        <svg id="trend-chart" viewBox="0 0 920 360" role="img" aria-label="Διάγραμμα γενικής τάσης διαζυγίων"></svg>
+        <svg id="trend-chart" viewBox="0 0 920 380" role="img" aria-label="Διάγραμμα γενικής τάσης διαζυγίων"></svg>
       </div>
 
       <div class="legend-footer">
@@ -356,7 +356,7 @@
       <p class="card-subtitle">Όπως επισημαίνει και η μελέτη του Γ. Κοντογιάννη, ο μέσος όρος της Ευρωπαϊκής Ένωσης κρύβει δύο εντελώς διαφορετικές ιστορικές ταχύτητες μεταξύ Βόρειας/Κεντρικής Ευρώπης και Μεσογείου:</p>
 
       <div class="chart-wrapper">
-        <svg id="europe-split-chart" viewBox="0 0 920 330" role="img" aria-label="Σύγκριση Ευρωπαϊκού Βορρά και Νότου"></svg>
+        <svg id="europe-split-chart" viewBox="0 0 920 360" role="img" aria-label="Σύγκριση Ευρωπαϊκού Βορρά και Νότου"></svg>
       </div>
 
       <div class="legend-footer">
@@ -500,6 +500,24 @@
         return el;
       }
 
+      function drawHaloText(svg, attrs, textStr) {
+        var bgAttrs = {};
+        for (var k in attrs) {
+          if (Object.prototype.hasOwnProperty.call(attrs, k)) bgAttrs[k] = attrs[k];
+        }
+        bgAttrs.stroke = "#ffffff";
+        bgAttrs["stroke-width"] = "4";
+        bgAttrs["stroke-linejoin"] = "round";
+        bgAttrs.fill = "#ffffff";
+        var bg = svgEl("text", bgAttrs);
+        bg.textContent = textStr;
+        svg.appendChild(bg);
+
+        var fg = svgEl("text", attrs);
+        fg.textContent = textStr;
+        svg.appendChild(fg);
+      }
+
       function isMobile() {
         return window.innerWidth < 640;
       }
@@ -540,16 +558,16 @@
         svg.innerHTML = "";
         var mob = isMobile();
         var W = mob ? 500 : 920;
-        var H = mob ? 380 : 440;
+        var H = mob ? 390 : 450;
         svg.setAttribute("viewBox", "0 0 " + W + " " + H);
 
         var pad = mob
-          ? { top: 24, right: 95, bottom: 48, left: 46 }
-          : { top: 26, right: 165, bottom: 52, left: 62 };
+          ? { top: 26, right: 105, bottom: 50, left: 46 }
+          : { top: 28, right: 175, bottom: 54, left: 62 };
         var plotW = W - pad.left - pad.right;
         var plotH = H - pad.top - pad.bottom;
         var maxY = 58;
-        var fs = mob ? 12.5 : 12;
+        var fs = mob ? 12 : 12;
 
         function xScale(yr) { return pad.left + ((yr - 1) / 49) * plotW; }
         function yScale(pct) { return pad.top + plotH - (pct / maxY) * plotH; }
@@ -583,7 +601,7 @@
         var sx = xScale(selectedYear);
         svg.appendChild(svgEl("line", { x1: sx, y1: pad.top, x2: sx, y2: pad.top + plotH, stroke: "#94a3b8", "stroke-width": 1.5, "stroke-dasharray": "4,4" }));
 
-        var labelPositions = [];
+        var placedLabels = [];
 
         COHORTS.forEach(function(c) {
           if (!activeIds[c.id]) return;
@@ -601,18 +619,33 @@
           var endY = yScale(getCumulative(c, c.maxYear));
           svg.appendChild(svgEl("circle", { cx: endX, cy: endY, r: 3.5, fill: c.color }));
 
-          var adjY = endY + 4;
-          labelPositions.sort(function(a, b) { return a - b; });
-          for (var i = 0; i < labelPositions.length; i++) {
-            if (Math.abs(adjY - labelPositions[i]) < 14) {
-              adjY = labelPositions[i] + 14;
-            }
-          }
-          labelPositions.push(adjY);
+          var lx = endX + 6;
+          var ly = endY + 4;
+          var estWidth = c.shortLabel.length * (mob ? 6.2 : 6.8);
 
-          var endLbl = svgEl("text", { x: endX + 6, y: adjY, fill: c.color, "font-size": mob ? 11 : 11.5, "font-weight": "700" });
-          endLbl.textContent = c.shortLabel;
-          svg.appendChild(endLbl);
+          for (var attempt = 0; attempt < 8; attempt++) {
+            var clash = false;
+            for (var j = 0; j < placedLabels.length; j++) {
+              var pl = placedLabels[j];
+              var xOverlap = (lx < pl.x + pl.w + 6) && (lx + estWidth + 6 > pl.x);
+              var yOverlap = Math.abs(ly - pl.y) < 15;
+              if (xOverlap && yOverlap) {
+                clash = true;
+                ly = pl.y + 15;
+                break;
+              }
+            }
+            if (!clash) break;
+          }
+          placedLabels.push({ x: lx, y: ly, w: estWidth });
+
+          drawHaloText(svg, {
+            x: lx,
+            y: ly,
+            fill: c.color,
+            "font-size": mob ? 10.8 : 11.5,
+            "font-weight": "700"
+          }, c.shortLabel);
 
           if (selectedYear <= c.maxYear) {
             var curVal = getCumulative(c, selectedYear);
@@ -661,16 +694,16 @@
         svg.innerHTML = "";
         var mob = isMobile();
         var W = mob ? 500 : 920;
-        var H = mob ? 330 : 360;
+        var H = mob ? 350 : 380;
         svg.setAttribute("viewBox", "0 0 " + W + " " + H);
 
         var pad = mob
-          ? { top: 28, right: 32, bottom: 48, left: 46 }
-          : { top: 30, right: 60, bottom: 52, left: 62 };
+          ? { top: 34, right: 32, bottom: 52, left: 46 }
+          : { top: 36, right: 60, bottom: 56, left: 62 };
         var plotW = W - pad.left - pad.right;
         var plotH = H - pad.top - pad.bottom;
         var decades = ["1950s", "1960s", "1970s", "1980s", "1990s", "2000s", "2010s"];
-        var fs = mob ? 12.5 : 12.5;
+        var fs = mob ? 12 : 12.5;
 
         function xScale(idx) { return pad.left + (idx / (decades.length - 1)) * plotW; }
         function yScale(pct) { return pad.top + plotH - (pct / 60) * plotH; }
@@ -692,9 +725,36 @@
         });
 
         var series = [
-          { color: "#991b1b", dash: "7,4", labelOffset: -11, points: [{ i: 0, v: 30 }, { i: 1, v: 42 }, { i: 2, v: 51 }, { i: 3, v: 49 }, { i: 4, v: 47 }, { i: 5, v: 40 }, { i: 6, v: 34 }] },
-          { color: "#16a34a", dash: "2,4", labelOffset: 17, points: [{ i: 2, v: 20 }, { i: 3, v: 30 }, { i: 4, v: 39 }, { i: 5, v: 42 }, { i: 6, v: 40 }] },
-          { color: "#1e3a8a", dash: "", labelOffset: -11, points: [{ i: 2, v: 10 }, { i: 3, v: 23 }, { i: 4, v: 30 }] }
+          {
+            color: "#991b1b", dash: "7,4",
+            points: [
+              { i: 0, v: 30, dy: -12 },
+              { i: 1, v: 42, dy: -12 },
+              { i: 2, v: 51, dy: -12 },
+              { i: 3, v: 49, dy: -12 },
+              { i: 4, v: 47, dy: -12 },
+              { i: 5, v: 40, dy: 20 },
+              { i: 6, v: 34, dy: 20 }
+            ]
+          },
+          {
+            color: "#16a34a", dash: "2,4",
+            points: [
+              { i: 2, v: 20, dy: -12 },
+              { i: 3, v: 30, dy: -12 },
+              { i: 4, v: 39, dy: -12 },
+              { i: 5, v: 42, dy: -13 },
+              { i: 6, v: 40, dy: -13 }
+            ]
+          },
+          {
+            color: "#1e3a8a", dash: "",
+            points: [
+              { i: 2, v: 10, dy: 20 },
+              { i: 3, v: 23, dy: 20 },
+              { i: 4, v: 30, dy: 20 }
+            ]
+          }
         ];
 
         series.forEach(function(s) {
@@ -709,9 +769,14 @@
             var cx = xScale(pt.i);
             var cy = yScale(pt.v);
             svg.appendChild(svgEl("circle", { cx: cx, cy: cy, r: 5, fill: s.color, stroke: "#ffffff", "stroke-width": 2 }));
-            var lbl = svgEl("text", { x: cx, y: cy + s.labelOffset, "text-anchor": "middle", fill: s.color, "font-size": mob ? 12 : 12.5, "font-weight": "800" });
-            lbl.textContent = pt.v + "%";
-            svg.appendChild(lbl);
+            drawHaloText(svg, {
+              x: cx,
+              y: cy + pt.dy,
+              "text-anchor": "middle",
+              fill: s.color,
+              "font-size": mob ? 12 : 12.5,
+              "font-weight": "800"
+            }, pt.v + "%");
           });
         });
       }
@@ -721,16 +786,16 @@
         svg.innerHTML = "";
         var mob = isMobile();
         var W = mob ? 500 : 920;
-        var H = mob ? 310 : 330;
+        var H = mob ? 340 : 360;
         svg.setAttribute("viewBox", "0 0 " + W + " " + H);
 
         var pad = mob
-          ? { top: 26, right: 32, bottom: 46, left: 46 }
-          : { top: 28, right: 60, bottom: 48, left: 62 };
+          ? { top: 32, right: 32, bottom: 52, left: 46 }
+          : { top: 34, right: 60, bottom: 56, left: 62 };
         var plotW = W - pad.left - pad.right;
         var plotH = H - pad.top - pad.bottom;
         var decades = ["1970s", "1980s", "1990s", "2000s", "2010s"];
-        var fs = mob ? 12.5 : 12.5;
+        var fs = mob ? 12 : 12.5;
 
         function xScale(idx) { return pad.left + (idx / (decades.length - 1)) * plotW; }
         function yScale(pct) { return pad.top + plotH - (pct / 60) * plotH; }
@@ -751,9 +816,34 @@
         });
 
         var series = [
-          { color: "#0d9488", dash: "6,4", labelOffset: -11, points: [{ i: 0, v: 42 }, { i: 1, v: 46 }, { i: 2, v: 49 }, { i: 3, v: 48 }, { i: 4, v: 46 }] },
-          { color: "#f59e0b", dash: "", labelOffset: -11, points: [{ i: 0, v: 10 }, { i: 1, v: 18 }, { i: 2, v: 29 }, { i: 3, v: 36 }, { i: 4, v: 37 }] },
-          { color: "#1e3a8a", dash: "", labelOffset: 17, points: [{ i: 0, v: 10 }, { i: 1, v: 23 }, { i: 2, v: 30 }] }
+          {
+            color: "#0d9488", dash: "6,4",
+            points: [
+              { i: 0, v: 42, dy: -12 },
+              { i: 1, v: 46, dy: -12 },
+              { i: 2, v: 49, dy: -12 },
+              { i: 3, v: 48, dy: -12 },
+              { i: 4, v: 46, dy: -12 }
+            ]
+          },
+          {
+            color: "#d97706", dash: "",
+            points: [
+              { i: 0, v: 10, dy: -13 },
+              { i: 1, v: 18, dy: 20 },
+              { i: 2, v: 29, dy: 20 },
+              { i: 3, v: 36, dy: -12 },
+              { i: 4, v: 37, dy: -12 }
+            ]
+          },
+          {
+            color: "#1e3a8a", dash: "",
+            points: [
+              { i: 0, v: 10, dy: 20 },
+              { i: 1, v: 23, dy: -12 },
+              { i: 2, v: 30, dy: -12 }
+            ]
+          }
         ];
 
         series.forEach(function(s) {
@@ -768,9 +858,14 @@
             var cx = xScale(pt.i);
             var cy = yScale(pt.v);
             svg.appendChild(svgEl("circle", { cx: cx, cy: cy, r: 4.8, fill: s.color, stroke: "#ffffff", "stroke-width": 1.8 }));
-            var lbl = svgEl("text", { x: cx, y: cy + s.labelOffset, "text-anchor": "middle", fill: s.color, "font-size": mob ? 11.5 : 12, "font-weight": "800" });
-            lbl.textContent = pt.v + "%";
-            svg.appendChild(lbl);
+            drawHaloText(svg, {
+              x: cx,
+              y: cy + pt.dy,
+              "text-anchor": "middle",
+              fill: s.color,
+              "font-size": mob ? 11.5 : 12,
+              "font-weight": "800"
+            }, pt.v + "%");
           });
         });
       }
