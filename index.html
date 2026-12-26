@@ -358,32 +358,34 @@
 </header>
 
 <main class="container">
+<nav class="card controls-bar" style="padding:12px"><button type="button" class="btn active-gr" data-tab="tabData" aria-pressed="true">Δεδομένα &amp; σύγκριση</button><button type="button" class="btn" data-tab="tabAbm" aria-pressed="false">Προσομοίωση ABM</button></nav>
+<div id="tabData">
 
   <section class="summary-grid">
     <div class="summary-card gr">
       <div class="country-tag">🇬🇷 Ελλάδα (Μπλε)</div>
       <h3>↗ Άνοδος (10,3% → 23,8% → ~28%)</h3>
-      <p>Από <strong>10,3%</strong> (γάμοι 1972) ανέβηκε στο <strong>23,8%</strong> στην κοορτή 1994 και σταθεροποιήθηκε γύρω στο <strong>~28%</strong> μετά το 2010. Οι νεότερες γενιές χωρίζουν νωρίτερα, αλλά παραμένουν χαμηλότερα από Γαλλία &amp; Ισπανία.</p>
+      <p>Από <strong>10,3%</strong> (γάμοι 1972) ανέβηκε στο <strong>23,8%</strong> στην κοορτή 1994 (ολοκληρωμένες γενιές). Ο δείκτης περιόδου μετά το 2010 είναι γύρω στο <strong>~28%</strong>, με μεγάλες διακυμάνσεις. Οι νεότερες γενιές χωρίζουν νωρίτερα, αλλά παραμένουν χαμηλότερα από Γαλλία &amp; Ισπανία.</p>
     </div>
     <div class="summary-card eu">
       <div class="country-tag">🇪🇺 Ευρωπαϊκή Ένωση (Πράσινο)</div>
-      <h3>↗ Σύγκλιση &amp; Δύο Ταχύτητες (~40%)</h3>
-      <p>Ο μέσος όρος της Ε.Ε. ανέβηκε από ~20% (1970s) στο ~40%, αλλά κρύβει μεγάλη διαφορά: <strong>Ισπανία (49%) &amp; Γαλλία (46%)</strong> έφτασαν σχεδόν τον 1 στους 2 γάμους, ενώ <strong>Ελλάδα (28%) &amp; Ιταλία (27%)</strong> έμειναν χαμηλότερα.</p>
+      <h3>↗ Νότος &amp; Γαλλία: δύο ταχύτητες</h3>
+      <p>Δείκτες περιόδου μετά το 2010: <strong>Ισπανία 49%, Γαλλία 46%</strong>, έναντι <strong>Ελλάδας 28%, Ιταλίας 27%</strong> (Κοντογιάννης κ.ά., 2026).</p>
     </div>
     <div class="summary-card usa">
       <div class="country-tag">🇺🇸 ΗΠΑ (Κόκκινο)</div>
-      <h3>↘ Κορύφωση ’70s &amp; Πτώση (51% → ~34%)</h3>
-      <p>Από το 30% των 1950s εκτινάχθηκαν στο 51% τη δεκαετία του 1970 και έκτοτε υποχωρούν σταθερά: οι γάμοι των 2010s κινούνται σε χαμηλό 60ετίας (18% στα 10 πρώτα έτη).</p>
+      <h3>↘ Κορύφωση ’70s &amp; Πτώση (~52% → ~40%, προβολή)</h3>
+      <p>Από το 30% των 1950s εκτινάχθηκαν στο 51% τη δεκαετία του 1970 και έκτοτε υποχωρούν σταθερά: για γάμους από το 2000 και μετά το IFS προβάλλει ~40%. Οι γάμοι 2010–2012 είχαν 18% στα 10 έτη.</p>
     </div>
   </section>
 
   <!-- CHART 1 -->
   <section class="card">
     <h2>1. Διάγραμμα Κοορτών: Αθροιστική Πιθανότητα Διαζυγίου (Ελλάδα vs ΗΠΑ)</h2>
-    <p class="subtitle">Άμεση σύγκριση όμοιων δημογραφικών μεγεθών (<strong>διαμήκεις κοορτές γάμων</strong> — δηλαδή παρακολούθηση της ίδιας γενιάς ζευγαριών από τον γάμο τους και μετά). Κάθε καμπύλη σταματά στα πραγματικά έτη διάρκειας που έχει συμπληρώσει η αντίστοιχη γενιά μέχρι σήμερα (το 94% των διαζυγίων στην Ελλάδα συμβαίνει στα πρώτα 30 έτη γάμου).</p>
+    <p class="subtitle">Άμεση σύγκριση όμοιων δημογραφικών μεγεθών (<strong>διαμήκεις κοορτές γάμων</strong> — δηλαδή παρακολούθηση της ίδιας γενιάς ζευγαριών από τον γάμο τους και μετά). Οι καμπύλες των ΗΠΑ είναι κατά προσέγγιση ανάγνωση του διαγράμματος του IFS. Οι καμπύλες της Ελλάδας είναι <strong>σχηματικές</strong>.</p>
 
     <div class="method-note">
-      <strong>ℹ Μεθοδολογική ακρίβεια:</strong> Σε αυτό το διάγραμμα συγκρίνονται αποκλειστικά η <strong>Ελλάδα</strong> (Κοντογιάννης 2022 &amp; 2026) και οι <strong>ΗΠΑ</strong> (IFS), επειδή και οι δύο μελέτες παρακολουθούν πραγματικές <em>κοορτές γάμων</em> ανά έτος διάρκειας (μέχρι την κοορτή 1994 που συμπλήρωσε 30ετία το 2023). Η ευρωπαϊκή σύγκριση παρουσιάζεται στις επόμενες ενότητες.
+      <strong>ℹ Προσοχή:</strong> Για την Ελλάδα οι πηγές δίνουν μόνο την τελική ένταση κάθε γενιάς (1972: 10,3%, 1988: 22,8%, 1994: 23,8%). Η πορεία έτος προς έτος σχεδιάζεται με μαθηματικό τύπο και <strong>δεν είναι παρατηρημένα δεδομένα</strong>.
     </div>
 
     <div class="controls-bar">
@@ -406,7 +408,7 @@
     </div>
 
     <div class="legend-bottom">
-      <span class="legend-item"><span style="display:inline-block;width:22px;height:3px;background:#1d4ed8;"></span> Συνεχής (Μπλε): Ελλάδα (Κοντογιάννης 2022 / 2026)</span>
+      <span class="legend-item"><span style="display:inline-block;width:22px;height:3px;background:#1d4ed8;"></span> Συνεχής (Μπλε): Ελλάδα, σχηματική (Κοντογιάννης 2022 / 2026)</span>
       <span class="legend-item"><span style="display:inline-block;width:22px;height:0;border-top:3px dashed #dc2626;"></span> Διακεκομμένη (Κόκκινη): ΗΠΑ (Institute for Family Studies)</span>
     </div>
 
@@ -416,13 +418,13 @@
   <!-- CHART 2 -->
   <section class="card">
     <h2>2. Γράφημα Γενικής Τάσης ανά Δεκαετία Γάμου (1950s → 2010s)</h2>
-    <p class="subtitle">Η συνολική εικόνα από δεκαετία σε δεκαετία: η <strong>Ελλάδα</strong> (μπλε) ανεβαίνει σταδιακά από το 10,3% προς το ~28%, ενώ οι <strong>ΗΠΑ</strong> (κόκκινο) επιστρέφουν στα επίπεδα της δεκαετίας του 1950–1960.</p>
+    <p class="subtitle">Τιμές με <strong>*</strong> είναι δείκτες περιόδου (Ελλάδα) ή προβολή (ΗΠΑ) και δεν συγκρίνονται άμεσα με τις ολοκληρωμένες γενιές. Ελλάδα: γενιές 1972, 1988, 1994 και κατόπιν δείκτες 2005–2009 και μετά το 2010.</p>
     <div class="svg-wrap">
       <svg id="trendChart" viewBox="0 0 920 350" preserveAspectRatio="xMidYMid meet"></svg>
     </div>
     <div class="legend-bottom">
       <span class="legend-item"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#dc2626;"></span> ΗΠΑ (Άνοδος ’50s–’70s, Πτώση έκτοτε)</span>
-      <span class="legend-item"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#059669;"></span> Ε.Ε. Μ.Ο. (Ετήσιοι δείκτες διάρκειας Eurostat ~40%)</span>
+      
       <span class="legend-item"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#1d4ed8;"></span> Ελλάδα (10,3% → 23,8% κοορτή ’94 → ~28% μετά το 2010)</span>
     </div>
   </section>
@@ -452,7 +454,7 @@
         <ul>
           <li><strong>Γαλλία (Πρώιμη εκκοσμίκευση):</strong> Το συναινετικό διαζύγιο επανήλθε το 1975–1976. Ήδη από την κοορτή του 1987 χώριζε το <strong>41%</strong>, ενώ μετά το 2010 ο δείκτης βρίσκεται στο <strong>46%</strong> (διάμεση διάρκεια: 11,6 έτη).</li>
           <li><strong>Ισπανία (Η μεγάλη ανατροπή):</strong> Παρότι νομιμοποίησε το διαζύγιο το 1981, η μεταρρύθμιση του <strong>2005 («διαζύγιο εξπρές» χωρίς προηγούμενο δικαστικό χωρισμό)</strong> εκτίναξε τα διαζύγια από 34,7% (κοορτή 1993) στο <strong>49%</strong> μετά το 2010.</li>
-          <li><strong>Κοινωνικές στάσεις (EVS):</strong> Το <strong>36,5%</strong> στη Γαλλία και το <strong>32,9%</strong> στην Ισπανία δικαιολογούν «πάντα» το διαζύγιο, ενώ μόλις το 36%–40% δηλώνει ότι η θρησκεία είναι σημαντική στη ζωή του.</li>
+          <li><strong>Κοινωνικές στάσεις (EVS; το ελληνικό δείγμα είναι «χιονοστιβάδας» και νεότερο):</strong> Το <strong>36,5%</strong> στη Γαλλία και το <strong>32,9%</strong> στην Ισπανία δικαιολογούν «πάντα» το διαζύγιο, ενώ μόλις το 36%–40% δηλώνει ότι η θρησκεία είναι σημαντική στη ζωή του.</li>
         </ul>
       </div>
       <div class="info-panel">
@@ -484,13 +486,13 @@
             <td><strong>1950s–1960s</strong></td>
             <td><em>Πριν την περίοδο καταγραφής (&lt;10%).</em></td>
             <td>Γαλλία: 12% (1952) → 28% (1968). Νότος: &lt;10%.</td>
-            <td><strong>~30%</strong> (1950s) → <strong>~42%</strong> (1960s).</td>
+            <td><strong>~30%</strong> (1950s) → <strong>~43%</strong> (1960s).</td>
           </tr>
           <tr>
             <td><strong>1970s</strong></td>
             <td><strong>10,3%</strong> (κοορτή 1972).</td>
-            <td>Μ.Ο. ΕΕ ~20% (Γαλλία ~32%, Ιταλία/Ελλάδα ~10%).</td>
-            <td><strong>~51%</strong> (30% ήδη στα 10 έτη). Ιστορικό υψηλό.</td>
+            <td>Κοορτή 1972: Γαλλία ~30%, Ιταλία ~7%.</td>
+            <td><strong>~52%</strong> (30% στα 10 έτη). Ιστορικό υψηλό.</td>
           </tr>
           <tr>
             <td><strong>1980s</strong></td>
@@ -501,20 +503,20 @@
           <tr>
             <td><strong>1990s</strong></td>
             <td><strong>23,8%</strong> (κοορτή 1994 — τελευταία πλήρης 30ετής).</td>
-            <td>Κοορτή 1993: Ισπανία <strong>34,7%</strong>, Ιταλία <strong>21,4%</strong>. Μ.Ο. ΕΕ ~39%.</td>
-            <td><strong>~47%</strong>. Έναρξη σταδιακής υποχώρησης.</td>
+            <td>Κοορτή 1993: Ισπανία <strong>34,7%</strong>, Ιταλία <strong>21,4%</strong>.</td>
+            <td><strong>~44%</strong> στα 33 έτη (εκτίμηση τελικού ~47%).</td>
           </tr>
           <tr>
             <td><strong>2000s</strong></td>
-            <td>Αύξηση ετήσιου δείκτη σε 22%–26% (μέση διάρκεια 12,5–13,6 έτη).</td>
-            <td>Ισπανία: εκτίναξη μετά το 2005. Μ.Ο. ΕΕ ~42%.</td>
-            <td><strong>~40%</strong> (προβολή). Πτώση στα επίπεδα του 1960.</td>
+            <td>Δείκτης περιόδου 19% (2000), 23–24% (2005–2009)· μέση διάρκεια 2005–2009: 12,5–13,6 έτη.</td>
+            <td>Ισπανία: εκτίναξη μετά το 2005.</td>
+            <td><strong>~35%</strong> στα 23 έτη· προβολή ~40%.</td>
           </tr>
           <tr>
             <td><strong>Μετά το 2010</strong></td>
             <td><strong>~28%</strong> (συνολικός δείκτης περιόδου) • <strong>Νωρίτερα διαζύγια</strong> στις νεότερες κοορτές.</td>
-            <td>Ισπανία <strong>49%</strong>, Γαλλία <strong>46%</strong>, Ιταλία <strong>27%</strong> (Μ.Ο. ΕΕ ~40%).</td>
-            <td><strong>~34%</strong> (18% στα 10 έτη). Χαμηλό 60ετίας.</td>
+            <td>Ισπανία <strong>49%</strong>, Γαλλία <strong>46%</strong>, Ιταλία <strong>27%</strong>.</td>
+            <td><strong>~19%</strong> στα 13 έτη. Γάμοι 2010–2012: 18% στα 10 έτη.</td>
           </tr>
         </tbody>
       </table>
@@ -539,11 +541,60 @@
       </li>
       <li>
         <strong>🇺🇸 ΗΠΑ:</strong> Institute for Family Studies (IFS), <em>Divorce Is Falling For Today's Newlyweds</em> (Grant Bailey, 4 Δεκεμβρίου 2025 — ανάλυση δεδομένων U.S. Census Bureau SIPP 1950s–2010s).<br>
-        👉 <a href="https://ifstudies.org/insights?id=3703" target="_blank" rel="noopener noreferrer">Διαβάστε το άρθρο στο Institute for Family Studies (IFS) ↗</a>
+        👉 <a href="https://ifstudies.org/insights?id=3703" target="_blank" rel="noopener noreferrer">Διαβάστε το άρθρο στο Institute for Family Studies (IFS) ↗</a> | <a href="https://ifstudies.org/blog/divorce-in-decline-about-40-of-todays-marriages-will-end-in-divorce" target="_blank" rel="noopener noreferrer">Ποσοστά στα 10 έτη και προβολή (Ιούλιος 2025) ↗</a>
       </li>
     </ul>
   </footer>
 
+</div>
+<div id="tabAbm" hidden>
+<section class="card">
+<h2>Πώς λειτουργεί το μοντέλο</h2>
+<ol>
+<li>Δημιουργούνται χιλιάδες εικονικά ζευγάρια, με διαφορετική συμβατότητα και διαφορετικό όριο αντοχής.</li>
+<li>Κάθε χρόνο δέχονται τυχαίο στρες και επηρεάζονται από τα διαζύγια του περίγυρου.</li>
+<li>Όταν η πίεση, μείον την προστασία της συμβατότητας, ξεπεράσει το όριο, το ζευγάρι χωρίζει.</li>
+<li>Το διάγραμμα δείχνει το ποσοστό που έχει χωρίσει έως κάθε έτος γάμου.</li>
+</ol>
+<h3>Σε τι χρησιμεύει</h3>
+<p>Για μάθηση και πειράματα «τι θα γινόταν αν»: πώς μικρές ατομικές αποφάσεις, μαζί με την επιρροή του περίγυρου, διαμορφώνουν το συνολικό ποσοστό. <strong>Δεν προβλέπει</strong> αν θα χωρίσει ένα συγκεκριμένο ζευγάρι, ούτε αποδεικνύει τι προκάλεσε τις πραγματικές μεταβολές.</p>
+<div class="method-note"><strong>Τι είναι του Κοντογιάννη και τι όχι:</strong> Οι μελέτες του δίνουν <em>παρατηρημένα</em> δημογραφικά μεγέθη για την Ελλάδα (π.χ. 10,3% για τους γάμους του 1972, 23,8% για του 1994). Ο μηχανισμός με τους agents είναι ξεχωριστή προσομοίωση, με παραμέτρους ρυθμισμένες στο χέρι ώστε να πλησιάζει αυτά τα μεγέθη (και του IFS για τις ΗΠΑ). Η συμφωνία με τα δεδομένα δεν αποδεικνύει ότι ο μηχανισμός είναι σωστός.</div>
+<details><summary><strong>Εξισώσεις και επεξηγήσεις</strong></summary>
+<h3>Στην αρχή του γάμου (μία φορά για κάθε ζευγάρι)</h3>
+<div class="info-panel" style="margin-bottom:8px"><div style="font-family:Cambria,Georgia,serif;font-size:17px">C = B + min(0,16, max(0, 0,01·(a − 21))) + 0,045·S</div><div style="font-size:13.5px;color:#475569"><b>Συμβατότητα.</b> Τυχαία βάση B ~ Beta(5, 2,2), συν μπόνους για την ηλικία γάμου a, συν μπόνους αν υπήρξε συμβίωση (S = 1, αλλιώς 0). Το C περιορίζεται στο 0,05–0,98. Η ηλικία a ~ Κανονική(μ, σ) περιορίζεται στα 18–48.</div></div>
+<div class="info-panel" style="margin-bottom:8px"><div style="font-family:Cambria,Georgia,serif;font-size:17px">θ = 0,345 + 0,08·R + L</div><div style="font-size:13.5px;color:#475569"><b>Όριο αντοχής.</b> R = 1 για θρησκευόμενο ζευγάρι (αλλιώς 0), L = θεσμικό εμπόδιο.</div></div>
+<h3>Κάθε έτος γάμου t (1 έως 50)</h3>
+<div class="info-panel" style="margin-bottom:8px"><div style="font-family:Cambria,Georgia,serif;font-size:17px">h(t) = (t/8)·e<sup>1 − t/8</sup></div><div style="font-size:13.5px;color:#475569"><b>Καμπύλη κρίσης.</b> Ανεβαίνει ως το 8ο έτος (τιμή 1) και μετά πέφτει.</div></div>
+<div class="info-panel" style="margin-bottom:8px"><div style="font-family:Cambria,Georgia,serif;font-size:17px">δ(t) = 1 αν t ≤ 20, αλλιώς e<sup>−0,095·(t − 20)</sup></div><div style="font-size:13.5px;color:#475569"><b>Εξασθένηση.</b> Στους μακροχρόνιους γάμους το στρες μειώνεται.</div></div>
+<div class="info-panel" style="margin-bottom:8px"><div style="font-family:Cambria,Georgia,serif;font-size:17px">X = Z·(0,65 + 0,55·h(t))·δ(t)</div><div style="font-size:13.5px;color:#475569"><b>Στρες της χρονιάς.</b> Z ~ Κανονική(μέσος 0,355, τυπική απόκλιση 0,135), νέα τυχαία τιμή κάθε έτος.</div></div>
+<div class="info-panel" style="margin-bottom:8px"><div style="font-family:Cambria,Georgia,serif;font-size:17px">P = (γείτονες που έχουν χωρίσει) / 8</div><div style="font-size:13.5px;color:#475569"><b>Περίγυρος.</b> 4 ζευγάρια από κάθε πλευρά σε έναν νοητό κύκλο, όπως ήταν στο τέλος του προηγούμενου έτους.</div></div>
+<div class="info-panel" style="margin-bottom:8px"><div style="font-family:Cambria,Georgia,serif;font-size:17px">D = X + κ·P − 0,34·C</div><div style="font-size:13.5px;color:#475569"><b>Συνολική πίεση.</b> κ = ένταση της κοινωνικής μετάδοσης.</div></div>
+<div class="info-panel" style="margin-bottom:8px"><div style="font-family:Cambria,Georgia,serif;font-size:17px">Διαζύγιο αν D &gt; θ</div><div style="font-size:13.5px;color:#475569">Η απόφαση είναι οριστική.</div></div>
+<div class="info-panel" style="margin-bottom:8px"><div style="font-family:Cambria,Georgia,serif;font-size:17px">F(t) = 100 · (διαζύγια ως το έτος t) / N</div><div style="font-size:13.5px;color:#475569"><b>Το ποσοστό του διαγράμματος.</b> N = πλήθος ζευγαριών.</div></div>
+<p class="method-note">Δεν χρησιμοποιείται machine learning: το μοντέλο δεν εκπαιδεύεται σε δεδομένα. Οι κανόνες και οι παράμετροι είναι γραμμένοι απευθείας στον κώδικα.</p>
+</details>
+</section>
+<section class="card">
+<h2>Προσομοίωση</h2>
+<p class="subtitle">Οι προεπιλεγμένες τιμές είναι του notebook. Μετακινήστε ένα slider και δείτε τι αλλάζει.</p>
+<div id="abmSliders" class="two-col"></div>
+<div class="controls-bar" style="margin-top:14px">
+<button type="button" class="btn" id="abmPlay">▶ Αναπαραγωγή</button>
+<button type="button" class="btn" id="abmReset">↺ Προεπιλογές</button>
+</div>
+<div class="slider-box"><label for="abmYear">Έτος γάμου:</label><input type="range" id="abmYear" min="1" max="50" value="50"><span class="year-pill" id="abmYearOut">50</span></div>
+<div id="abmChips" class="chips-wrap"></div>
+<div class="svg-wrap"><svg id="abmChart"></svg></div>
+<p class="subtitle">Συνεχής γραμμή: Ελλάδα. Διακεκομμένη: ΗΠΑ. Πατήστε τις ετικέτες για να εμφανίσετε ή να κρύψετε γενιές.</p>
+<div id="abmReadout" class="readout-grid"></div>
+</section>
+<section class="card">
+<h2>Τάση ανά δεκαετία γάμου (στα 30 έτη)</h2>
+<p class="subtitle">Οι ενδιάμεσες δεκαετίες προκύπτουν με παρεμβολή παραμέτρων. Για την Ελλάδα των 1950s–1960s και για τις νεότερες γενιές, που δεν έχουν συμπληρώσει 30 έτη, πρόκειται για υποθετικές τιμές του μοντέλου, όχι για δεδομένα.</p>
+<div class="svg-wrap"><svg id="abmTrend"></svg></div>
+<div class="table-wrap"><table id="abmTable"></table></div>
+</section>
+</div>
 </main>
 
 <script>
@@ -596,93 +647,101 @@ document.addEventListener("DOMContentLoaded", function() {
       labelPos: "right",
       color: "#fda4af",
       maxYear: 50,
-      target: 30.0,
+      target: 30,
       k: 0.105,
       active: false,
-      note: "IFS: Περίπου 3 στους 10 γάμους"
+      note: "IFS (Δεκ. 2025), ανάγνωση από διάγραμμα",
+      pts: [[1,0],[5,6],[10,12],[15,17],[20,21.5],[30,27.5],[40,29.3],[50,30.3]]
     },
     {
       id: "usa1960s",
       group: "USA",
       name: "ΗΠΑ: 1960s",
-      shortLabel: "ΗΠΑ 1960s (~42%)",
+      shortLabel: "ΗΠΑ 1960s (~43%)",
       labelPos: "right",
       color: "#fb7185",
       maxYear: 50,
-      target: 42.0,
+      target: 43,
       k: 0.115,
       active: false,
-      note: "IFS: Έναρξη ανοδικού κύματος"
+      note: "IFS (Δεκ. 2025), ανάγνωση από διάγραμμα",
+      pts: [[1,0],[5,10],[10,20],[15,27.5],[20,34],[30,40],[40,42],[50,42.6]]
     },
     {
       id: "usa1970s",
       group: "USA",
       name: "ΗΠΑ: 1970s",
-      shortLabel: "ΗΠΑ 1970s (51%)",
+      shortLabel: "ΗΠΑ 1970s (~52%)",
       labelPos: "right",
       color: "#991b1b",
       maxYear: 50,
-      target: 51.0,
+      target: 52,
       k: 0.125,
       active: true,
-      note: "IFS: Ιστορικό υψηλό (51%)"
+      note: "IFS (Δεκ. 2025), ανάγνωση από διάγραμμα",
+      pts: [[1,0],[5,14],[10,28],[15,37.5],[20,43],[30,49.5],[40,51],[50,52]]
     },
     {
       id: "usa1980s",
       group: "USA",
       name: "ΗΠΑ: 1980s",
-      shortLabel: "ΗΠΑ 1980s (49%)",
+      shortLabel: "ΗΠΑ 1980s (~49%)",
       labelPos: "right",
       color: "#dc2626",
-      maxYear: 38,
-      target: 49.0,
+      maxYear: 43,
+      target: 49,
       k: 0.125,
       active: false,
-      note: "IFS: Σταθεροποίηση κοντά στο 49%"
+      note: "IFS (Δεκ. 2025), ανάγνωση από διάγραμμα",
+      pts: [[1,0],[5,12],[10,25],[15,34],[20,40],[30,45.5],[40,48.5],[43,49]]
     },
     {
       id: "usa1990s",
       group: "USA",
       name: "ΗΠΑ: 1990s",
-      shortLabel: "ΗΠΑ 1990s (47%)",
+      shortLabel: "ΗΠΑ 1990s (~44% στα 33)",
       labelPos: "right",
       color: "#ef4444",
-      maxYear: 30,
-      target: 47.0,
+      maxYear: 33,
+      target: 43.5,
       k: 0.12,
       active: false,
-      note: "IFS: Έναρξη υποχώρησης"
+      note: "IFS (Δεκ. 2025), ανάγνωση από διάγραμμα",
+      pts: [[1,0],[5,12],[10,23],[15,30],[20,35.5],[30,42.5],[33,43.5]]
     },
     {
       id: "usa2000s",
       group: "USA",
       name: "ΗΠΑ: 2000s",
-      shortLabel: "ΗΠΑ 2000s (~40%)",
+      shortLabel: "ΗΠΑ 2000s (~35% στα 23)",
       labelPos: "right",
       color: "#f87171",
-      maxYear: 22,
-      target: 40.0,
+      maxYear: 23,
+      target: 35,
       k: 0.115,
       active: false,
-      note: "IFS: Πτώση στα επίπεδα του 1960"
+      note: "IFS (Δεκ. 2025), ανάγνωση από διάγραμμα",
+      pts: [[1,0],[5,11],[10,20.5],[15,26],[20,32],[23,35]]
     },
     {
       id: "usa2010s",
       group: "USA",
       name: "ΗΠΑ: 2010s",
-      shortLabel: "ΗΠΑ 2010s",
+      shortLabel: "ΗΠΑ 2010s (~19% στα 13)",
       labelPos: "right",
       color: "#e11d48",
-      maxYear: 14,
-      target: 34.0,
+      maxYear: 13,
+      target: 18.7,
       k: 0.105,
       active: true,
-      note: "IFS: 18% στα 10 έτη (χαμηλό 60ετίας)"
+      note: "IFS (Δεκ. 2025), ανάγνωση από διάγραμμα",
+      pts: [[1,0],[5,7.5],[10,14.5],[13,18.7]]
     }
   ];
 
   function calcVal(c, year) {
     if (year > c.maxYear) return null;
+    if (c.pts) { for (var i = 1; i < c.pts.length; i++) { var a = c.pts[i-1], b = c.pts[i]; if (year <= b[0]) return a[1] + (b[1]-a[1]) * (year-a[0]) / (b[0]-a[0]); } }
     var raw = c.target * (1 - Math.exp(-c.k * year));
     var norm = 1 - Math.exp(-c.k * 35);
     return Math.min(c.target, raw / norm);
@@ -983,9 +1042,9 @@ document.addEventListener("DOMContentLoaded", function() {
     var maxY = 60;
 
     var decades = ["1950s", "1960s", "1970s", "1980s", "1990s", "2000s", "2010s"];
-    var usaData = [30, 42, 51, 49, 47, 40, 34];
+    var usaData = [30, 43, 52, 49, 44, 40, null];
     var euData  = [null, null, 20, 30, 39, 42, 40];
-    var grData  = [null, null, 10.3, 22.8, 23.8, 26, 28];
+    var grData  = [null, null, 10.3, 22.8, 23.8, 23, 28];
 
     function xPos(i) { return padL + (i / (decades.length - 1)) * plotW; }
     function yPos(v) { return padT + plotH - (v / maxY) * plotH; }
@@ -1032,7 +1091,7 @@ document.addEventListener("DOMContentLoaded", function() {
             cx: cx, cy: cy, r: "4.5", fill: color, stroke: "#fff", "stroke-width": "1.5"
           }));
           var dy = labelPosFn(i);
-          drawHaloText(svg, (i === 6 && color === "#dc2626" ? "~" : "") + v + "%", {
+          drawHaloText(svg, v + "%" + (i === 5 || (i === 6 && color === "#1d4ed8") ? "*" : ""), {
             x: cx, y: cy + dy, "text-anchor": "middle",
             "font-size": isMobile ? "10.5" : "12", "font-weight": "700", fill: color
           });
@@ -1041,7 +1100,7 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
     drawSeries(usaData, "#dc2626", true, function(i) { return i >= 5 ? 18 : -10; });
-    drawSeries(euData, "#059669", true, function(i) { return i >= 5 ? -11 : -10; });
+    
     drawSeries(grData, "#1d4ed8", false, function(i) { return 18; });
   }
 
@@ -1062,10 +1121,10 @@ document.addEventListener("DOMContentLoaded", function() {
     var maxY = 60;
 
     var periods = ["1970s", "1980s (Κοορτή ’87)", "1990s (Κοορτή ’93/’94)", "Μετά το 2010 (Δείκτης περιόδου)"];
-    var frData = [32, 41, 43, 46];
-    var esData = [5, 27, 34.7, 49];
+    var frData = [30, 41, null, 46];
+    var esData = [null, 27, 34.7, 49];
     var grData = [10.3, 18.7, 23.8, 28];
-    var itData = [8, 17, 21.4, 27];
+    var itData = [7, 17, 21.4, 27];
 
     function xPos(i) { return padL + (i / (periods.length - 1)) * plotW; }
     function yPos(v) { return padT + plotH - (v / maxY) * plotH; }
@@ -1094,7 +1153,7 @@ document.addEventListener("DOMContentLoaded", function() {
     });
 
     function drawEuLine(arr, color, dashed, labelFn, offsetFn) {
-      var pts = arr.map(function(v, i) { return xPos(i).toFixed(1) + "," + yPos(v).toFixed(1); });
+      var pts = arr.map(function(v, i) { return v === null ? null : xPos(i).toFixed(1) + "," + yPos(v).toFixed(1); }).filter(Boolean);
       var attrs = {
         d: "M " + pts.join(" L "), fill: "none", stroke: color, "stroke-width": "3"
       };
@@ -1102,6 +1161,7 @@ document.addEventListener("DOMContentLoaded", function() {
       svg.appendChild(createSvgEl("path", attrs));
 
       arr.forEach(function(v, i) {
+        if (v === null) return;
         var cx = xPos(i);
         var cy = yPos(v);
         svg.appendChild(createSvgEl("circle", {
@@ -1170,6 +1230,85 @@ document.addEventListener("DOMContentLoaded", function() {
     renderEuropeChart();
   });
 });
+</script>
+<script>
+(function(){
+function rng(seed){var a=seed>>>0;function u(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;}
+ function n(){return Math.sqrt(-2*Math.log(1-u()))*Math.cos(2*Math.PI*u());}
+ function g(k){var d=k-1/3,c=1/Math.sqrt(9*d),x,v;for(;;){x=n();v=Math.pow(1+c*x,3);if(v>0&&Math.log(1-u())<x*x/2+d-d*v+d*Math.log(v))return d*v;}}
+ return{u:u,n:n,g:g};}
+function sim(N,p){var r=rng(p.seed),comp=[],th=[],div=new Uint8Array(N),curve=[],tot=0,i,y,o;
+ for(i=0;i<N;i++){var age=Math.min(48,Math.max(18,p.age+p.sd*r.n())),co=r.u()<p.cohab,rel=r.u()<p.rel,a=r.g(5),b=r.g(2.2);
+  comp[i]=Math.min(.98,Math.max(.05,a/(a+b)+Math.min(.16,Math.max(0,(age-21)*.01))+(co?.045:0)));th[i]=.345+(rel?.08:0)+p.bar;}
+ for(y=1;y<=50;y++){var h=y/8*Math.exp(1-y/8),m=(.65+.55*h)*(y<=20?1:Math.exp(-.095*(y-20))),prev=div.slice();
+  for(i=0;i<N;i++){var s=(.355+.135*r.n())*m;if(prev[i])continue;var peer=0;for(o=-4;o<=4;o++)if(o)peer+=prev[(i+o+N)%N];
+   if(s+p.con*peer/8-.34*comp[i]>th[i]){div[i]=1;tot++;}}
+  curve.push(100*tot/N);}
+ return curve;}
+var S=[["n","Ζευγάρια ανά γενιά",1000,8000,500,4000,"Περισσότερα = λιγότερος τυχαίος θόρυβος"],
+["uCon","ΗΠΑ 1970s: κοινωνική μετάδοση",.1,.45,.01,.23,"Πόσο επηρεάζουν τα διαζύγια του περίγυρου"],
+["uAge","ΗΠΑ 2010s: μέση ηλικία γάμου",22,35,.2,28.8,"Μεγαλύτερη ηλικία = υψηλότερη συμβατότητα"],
+["uCo","ΗΠΑ 2010s: προγαμιαία συμβίωση",.05,.85,.05,.65,"Ποσοστό ζευγαριών"],
+["gBar","Ελλάδα 1970s: θεσμικό εμπόδιο",.05,.35,.005,.155,"Ανεβάζει το όριο αντοχής"],
+["gAge","Ελλάδα 2010s: μέση ηλικία γάμου",23,36,.2,32.5,"Μεγαλύτερη ηλικία = υψηλότερη συμβατότητα"],
+["gCo","Ελλάδα 2010s: συμβίωση / σύμφωνο",.05,.8,.05,.48,"Ποσοστό ζευγαριών"],
+["gRel","Ελλάδα 2010s: θρησκευτικότητα",.2,.9,.02,.67,"Ποσοστό με υψηλότερο όριο αντοχής"]];
+var V={},on={gr1972:1,gr1994:1,gr2010s:1,usa1970s:1,usa2010s:1},data=[],trend,timer;
+function $(i){return document.getElementById(i);}
+function P(age,sd,cohab,rel,bar,con,seed){return{age:age,sd:sd,cohab:cohab,rel:rel,bar:bar,con:con,seed:seed};}
+function specs(){return[
+["gr1972","ΕΛ 1972","#60a5fa",50,P(23.2,3.2,.03,.86,V.gBar,.12,11)],["gr1988","ΕΛ 1988","#3b82f6",35,P(25.8,3.5,.1,.76,.102,.16,12)],
+["gr1994","ΕΛ 1994","#1d4ed8",30,P(27.5,3.7,.16,.72,.098,.17,13)],["gr2010s","ΕΛ 2010s","#0891b2",14,P(V.gAge,4.3,V.gCo,V.gRel,.075,.2,14)],
+["usa1950s","ΗΠΑ 1950s","#fda4af",50,P(21.2,2.8,.05,.55,.125,.16,21)],["usa1960s","ΗΠΑ 1960s","#fb7185",50,P(21.4,2.9,.06,.5,.108,.2,22)],
+["usa1970s","ΗΠΑ 1970s","#991b1b",50,P(21.8,3,.08,.44,.1,V.uCon,23)],["usa1980s","ΗΠΑ 1980s","#dc2626",38,P(23.2,3.3,.22,.43,.1,.22,24)],
+["usa1990s","ΗΠΑ 1990s","#ef4444",30,P(25,3.6,.4,.43,.1,.21,25)],["usa2000s","ΗΠΑ 2000s","#f87171",22,P(26.8,3.9,.52,.42,.1,.19,26)],
+["usa2010s","ΗΠΑ 2010s","#e11d48",14,P(V.uAge,4.2,V.uCo,.42,.1,.17,27)]];}
+function lin(a,b,i){return a+(b-a)*i/6;}
+function compute(){
+ data=specs().map(function(s){return{id:s[0],name:s[1],col:s[2],max:s[3],c:sim(V.n,s[4])};});
+ var b=V.gBar,u=[],g=[];
+ for(var i=0;i<7;i++){
+  u.push(sim(V.n,P(i==2?21.8:lin(21.2,V.uAge,i),3.2,i==2?.08:lin(.05,V.uCo,i),[.55,.5,.44,.43,.43,.42,.42][i],[.125,.108,.1,.1,.1,.1,.1][i],[.16,.2,V.uCon,.22,.21,.19,.17][i],100+i))[29]);
+  g.push(sim(V.n,P(lin(23,V.gAge,i),3.5,lin(.02,V.gCo,i),lin(.88,V.gRel,i),[b+.03,b+.015,b,.102,.098,.085,.075][i],[.08,.1,.12,.16,.17,.185,.2][i],200+i))[29]);}
+ trend=[g,u];draw();drawTrend();}
+function el(svg,tag,a,text){var e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(var k in a)e.setAttribute(k,a[k]);if(text!=null)e.textContent=text;svg.appendChild(e);}
+function frame(id){var s=$(id),W=window.innerWidth<600?480:920,H=360;s.innerHTML="";s.setAttribute("viewBox","0 0 "+W+" "+H);
+ var f={s:s,W:W,y:function(v){return 320-v/70*300;}};
+ for(var v=0;v<=70;v+=10){el(s,"line",{x1:45,x2:W-20,y1:f.y(v),y2:f.y(v),stroke:"#e2e8f0"});el(s,"text",{x:38,y:f.y(v)+4,"text-anchor":"end","font-size":12,fill:"#64748b"},v+"%");}
+ return f;}
+function line(f,pts,col,dash){el(f.s,"polyline",{points:pts.join(" "),fill:"none",stroke:col,"stroke-width":3,"stroke-dasharray":dash?"6,4":"none"});}
+function draw(){var f=frame("abmChart"),yr=+$("abmYear").value,x=function(t){return 45+(t-1)/49*(f.W-65);},out=$("abmReadout");
+ $("abmYearOut").textContent=yr;out.innerHTML="";
+ [1,10,20,30,40,50].forEach(function(t){el(f.s,"text",{x:x(t),y:340,"text-anchor":"middle","font-size":12,fill:"#64748b"},t);});
+ el(f.s,"text",{x:f.W/2,y:357,"text-anchor":"middle","font-size":12,fill:"#334155"},"Έτη διάρκειας γάμου");
+ el(f.s,"line",{x1:x(yr),x2:x(yr),y1:20,y2:320,stroke:"#94a3b8","stroke-dasharray":"3,4"});
+ data.forEach(function(d){if(!on[d.id])return;var last=Math.min(yr,d.max);
+  line(f,d.c.slice(0,last).map(function(v,i){return x(i+1)+","+f.y(v);}),d.col,d.id[0]=="u");
+  el(f.s,"circle",{cx:x(last),cy:f.y(d.c[last-1]),r:4,fill:d.col});
+  out.insertAdjacentHTML("beforeend",'<div class="readout-card" style="border-left:4px solid '+d.col+'"><div class="r-title">'+d.name+'</div><div class="r-val">'+(yr<=d.max?d.c[yr-1].toFixed(1)+"%":"—")+'</div><div class="r-sub">'+(yr<=d.max?"έχουν χωρίσει έως το "+yr+"ό έτος":"η γενιά έχει έως "+d.max+" έτη")+'</div></div>');});}
+function drawTrend(){var f=frame("abmTrend"),D=["1950s","1960s","1970s","1980s","1990s","2000s","2010s"],x=function(i){return 70+i*(f.W-115)/6;};
+ D.forEach(function(d,i){el(f.s,"text",{x:x(i),y:342,"text-anchor":"middle","font-size":12,fill:"#334155"},d);});
+ trend.forEach(function(a,k){var c=k?"#dc2626":"#1d4ed8";line(f,a.map(function(v,i){return x(i)+","+f.y(v);}),c,k);
+  a.forEach(function(v,i){el(f.s,"circle",{cx:x(i),cy:f.y(v),r:4,fill:c});el(f.s,"text",{x:x(i),y:f.y(v)+(k?-10:18),"text-anchor":"middle","font-size":11,"font-weight":700,fill:c},v.toFixed(0)+"%");});});
+ $("abmTable").innerHTML="<tr><th>Δεκαετία</th><th>Ελλάδα (%)</th><th>ΗΠΑ (%)</th></tr>"+D.map(function(d,i){return"<tr><td>"+d+"</td><td>"+trend[0][i].toFixed(1)+"</td><td>"+trend[1][i].toFixed(1)+"</td></tr>";}).join("");}
+function stop(){clearInterval(timer);timer=null;$("abmPlay").textContent="▶ Αναπαραγωγή";}
+var ready=false;
+function init(){if(ready)return;ready=true;
+ S.forEach(function(s){V[s[0]]=s[5];var d=document.createElement("div");d.className="info-panel";
+  d.innerHTML='<label><strong>'+s[1]+': <output>'+s[5]+'</output></strong><input type="range" style="width:100%" min="'+s[2]+'" max="'+s[3]+'" step="'+s[4]+'" value="'+s[5]+'"></label><div style="font-size:12px;color:#475569">'+s[6]+'</div>';
+  var i=d.querySelector("input");i.dataset.k=s[0];i.dataset.d=s[5];
+  i.oninput=function(){d.querySelector("output").textContent=i.value;};i.onchange=function(){V[s[0]]=+i.value;compute();};$("abmSliders").appendChild(d);});
+ specs().forEach(function(s){var b=document.createElement("button");b.type="button";b.textContent=s[1];
+  function paint(){b.className="chip"+(on[s[0]]?" on":"");b.style.borderColor=on[s[0]]?s[2]:"#e2e8f0";b.setAttribute("aria-pressed",!!on[s[0]]);}
+  b.onclick=function(){on[s[0]]=!on[s[0]];paint();draw();};paint();$("abmChips").appendChild(b);});
+ $("abmYear").oninput=function(){stop();draw();};
+ $("abmPlay").onclick=function(){if(timer)return stop();var y=$("abmYear");if(+y.value>=50)y.value=1;this.textContent="❚❚ Παύση";timer=setInterval(function(){y.value=+y.value+1;draw();if(+y.value>=50)stop();},160);};
+ $("abmReset").onclick=function(){stop();document.querySelectorAll("#abmSliders input").forEach(function(i){i.value=i.dataset.d;V[i.dataset.k]=+i.value;i.oninput();});$("abmYear").value=50;compute();};
+ compute();window.addEventListener("resize",function(){draw();drawTrend();});}
+var tabs=document.querySelectorAll("[data-tab]");
+function show(id){tabs.forEach(function(t){var a=t.dataset.tab==id;t.className="btn"+(a?" active-gr":"");t.setAttribute("aria-pressed",a);$(t.dataset.tab).hidden=!a;});if(id=="tabAbm")init();else if(ready)stop();}
+tabs.forEach(function(t){t.onclick=function(){show(t.dataset.tab);};});
+})();
 </script>
 </body>
 </html>
