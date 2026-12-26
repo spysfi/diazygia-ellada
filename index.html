@@ -1,1012 +1,838 @@
 <!DOCTYPE html>
 <html lang="el">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Διαζύγια στην Ελλάδα vs Ευρωπαϊκή Ένωση vs ΗΠΑ (1950s–2010s)</title>
-<style>
-  :root {
-    --bg: #f8fafc;
-    --card: #ffffff;
-    --text: #0f172a;
-    --muted: #475569;
-    --border: #e2e8f0;
-    --accent: #1d4ed8;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background-color: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-    padding: 20px 12px 48px;
-  }
-  .container {
-    max-width: 1020px;
-    margin: 0 auto;
-  }
-  header {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 28px 24px;
-    margin-bottom: 20px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-  }
-  .badge {
-    display: inline-block;
-    background: #eff6ff;
-    color: var(--accent);
-    font-size: 0.76rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding: 4px 10px;
-    border-radius: 999px;
-    margin-bottom: 12px;
-  }
-  h1 {
-    font-size: 1.8rem;
-    line-height: 1.25;
-    margin-bottom: 12px;
-    color: #0f172a;
-  }
-  .subtitle {
-    font-size: 1.02rem;
-    color: var(--muted);
-  }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 24px 20px;
-    margin-bottom: 20px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-  }
-  h2 {
-    font-size: 1.28rem;
-    margin-bottom: 8px;
-    color: #0f172a;
-  }
-  .card-desc {
-    color: var(--muted);
-    font-size: 0.94rem;
-    margin-bottom: 18px;
-  }
-  .trend-banner {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-    margin-bottom: 20px;
-  }
-  @media (max-width: 820px) {
-    .trend-banner { grid-template-columns: 1fr; }
-    h1 { font-size: 1.42rem; }
-    h2 { font-size: 1.15rem; }
-    .card { padding: 18px 14px; }
-    header { padding: 20px 16px; }
-  }
-  .trend-card {
-    border-radius: 12px;
-    padding: 16px 18px;
-    border: 1px solid var(--border);
-  }
-  .trend-gr {
-    background: #eff6ff;
-    border-left: 5px solid #1d4ed8;
-  }
-  .trend-eu {
-    background: #f0fdf4;
-    border-left: 5px solid #16a34a;
-  }
-  .trend-us {
-    background: #fef2f2;
-    border-left: 5px solid #dc2626;
-  }
-  .trend-header {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin-bottom: 8px;
-  }
-  .trend-title {
-    font-weight: 800;
-    font-size: 1.02rem;
-  }
-  .trend-arrow {
-    font-weight: 800;
-    font-size: 0.8rem;
-    padding: 3px 9px;
-    border-radius: 999px;
-    align-self: flex-start;
-  }
-  .trend-gr .trend-arrow { background: #dbeafe; color: #1e40af; }
-  .trend-eu .trend-arrow { background: #dcfce7; color: #15803d; }
-  .trend-us .trend-arrow { background: #fee2e2; color: #b91c1c; }
-  .trend-card p { font-size: 0.9rem; color: #334155; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Διαζύγια στην Ελλάδα vs Ευρωπαϊκή Ένωση vs ΗΠΑ (1950s–2010s)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --el-1972: #60a5fa;
+      --el-1980: #2563eb;
+      --el-1990: #1e3a8a;
+      --eu-1970: #4ade80;
+      --eu-1990: #16a34a;
+      --eu-2010: #064e3b;
+      --us-1950: #fda4af;
+      --us-1960: #fb7185;
+      --us-1970: #991b1b;
+      --us-1980: #dc2626;
+      --us-1990: #ef4444;
+      --us-2000: #f43f5e;
+      --us-2010: #be123c;
+    }
 
-  .controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    align-items: center;
-    justify-content: space-between;
-    background: #f1f5f9;
-    padding: 12px 14px;
-    border-radius: 12px;
-    margin-bottom: 14px;
-  }
-  .toggle-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  button.toggle-btn {
-    border: 1px solid #cbd5e1;
-    background: #ffffff;
-    color: var(--text);
-    padding: 6px 11px;
-    border-radius: 8px;
-    font-size: 0.83rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.15s ease;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  button.toggle-btn.active {
-    background: #0f172a;
-    color: #ffffff;
-    border-color: #0f172a;
-  }
-  button.preset-btn {
-    border: 1px dashed #64748b;
-    background: #f8fafc;
-    color: #0f172a;
-    padding: 6px 11px;
-    border-radius: 8px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  button.preset-btn:hover { background: #e2e8f0; }
-  .dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    display: inline-block;
-    flex-shrink: 0;
-  }
-  .decade-filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 16px;
-    align-items: center;
-  }
-  .decade-filters span.lbl {
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: var(--muted);
-    margin-right: 4px;
-  }
-  button.chip {
-    border: 1px solid #cbd5e1;
-    background: #fff;
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    opacity: 0.42;
-    transition: opacity 0.15s, border-color 0.15s;
-  }
-  button.chip.on {
-    opacity: 1;
-    border-color: #475569;
-    background: #f8fafc;
-  }
-  .slider-box {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 0.88rem;
-    font-weight: 600;
-  }
-  input[type="range"] {
-    accent-color: var(--accent);
-    cursor: pointer;
-  }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 14px 50px;
+    }
+    .container { max-width: 1020px; margin: 0 auto; }
 
-  .chart-wrapper {
-    position: relative;
-    width: 100%;
-  }
-  svg {
-    width: 100%;
-    height: auto;
-    display: block;
-    user-select: none;
-  }
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding: 26px 18px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.15);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      letter-spacing: 0.4px;
+    }
+    h1 { font-size: 1.85rem; font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
+    header p { max-width: 720px; margin: 0 auto; color: #e2e8f0; font-size: 0.96rem; }
 
-  .chart-legend {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px 20px;
-    background: #f8fafc;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 14px;
-    margin-top: 10px;
-    font-size: 0.84rem;
-    font-weight: 600;
-    color: #1e293b;
-  }
-  .legend-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .legend-line {
-    width: 24px;
-    height: 0;
-    border-top-width: 3.5px;
-    display: inline-block;
-  }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .summary-card {
+      padding: 16px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .summary-card.el { border-top: 4px solid #1e3a8a; background: #eff6ff; }
+    .summary-card.eu { border-top: 4px solid #16a34a; background: #f0fdf4; }
+    .summary-card.us { border-top: 4px solid #991b1b; background: #fef2f2; }
+    .summary-title { font-weight: 800; font-size: 0.98rem; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+    .summary-stat { font-size: 1.25rem; font-weight: 800; margin-bottom: 6px; }
+    .summary-card.el .summary-stat { color: #1e3a8a; }
+    .summary-card.eu .summary-stat { color: #15803d; }
+    .summary-card.us .summary-stat { color: #991b1b; }
+    .summary-card p { font-size: 0.87rem; color: #334155; }
 
-  .readout-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 10px;
-    margin-top: 18px;
-  }
-  .readout-item {
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 12px;
-    background: #fafafa;
-  }
-  .readout-label {
-    font-size: 0.77rem;
-    color: var(--muted);
-    font-weight: 600;
-  }
-  .readout-val {
-    font-size: 1.2rem;
-    font-weight: 800;
-    margin-top: 2px;
-  }
-  .ns-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-top: 16px;
-  }
-  @media (max-width: 720px) {
-    .ns-grid { grid-template-columns: 1fr; }
-  }
-  .ns-card {
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px;
-    background: #f8fafc;
-  }
-  .ns-card.north { border-top: 4px solid #0d9488; }
-  .ns-card.south { border-top: 4px solid #2563eb; }
-  .ns-card h3 { font-size: 1.02rem; margin-bottom: 8px; color: #0f172a; }
-  .ns-card ul { padding-left: 18px; font-size: 0.89rem; color: #334155; }
-  .ns-card li { margin-bottom: 6px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+    }
+    .card h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 6px; color: #0f172a; }
+    .card-subtitle { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
 
-  .table-wrap {
-    width: 100%;
-    overflow-x: auto;
-  }
-  table {
-    width: 100%;
-    min-width: 600px;
-    border-collapse: collapse;
-    margin-top: 10px;
-    font-size: 0.88rem;
-  }
-  th, td {
-    text-align: left;
-    padding: 11px 12px;
-    border-bottom: 1px solid var(--border);
-    vertical-align: top;
-  }
-  th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
-  .tag-up {
-    background: #dbeafe;
-    color: #1e40af;
-    padding: 2px 7px;
-    border-radius: 6px;
-    font-weight: 700;
-    font-size: 0.76rem;
-    display: inline-block;
-  }
-  .tag-down {
-    background: #fee2e2;
-    color: #b91c1c;
-    padding: 2px 7px;
-    border-radius: 6px;
-    font-weight: 700;
-    font-size: 0.76rem;
-    display: inline-block;
-  }
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      background: #f1f5f9;
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    button.toggle-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    button.toggle-btn:hover { background: #e2e8f0; }
+    button.toggle-btn.active-el { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
+    button.toggle-btn.active-eu { background: #15803d; color: #fff; border-color: #15803d; }
+    button.toggle-btn.active-us { background: #991b1b; color: #fff; border-color: #991b1b; }
 
-  footer.sources-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 20px 22px;
-    margin-top: 20px;
-    font-size: 0.85rem;
-    color: var(--muted);
-  }
-  footer.sources-card h3 {
-    font-size: 0.92rem;
-    color: #0f172a;
-    margin-bottom: 10px;
-  }
-  footer.sources-card ul {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  footer.sources-card li {
-    padding-left: 14px;
-    position: relative;
-    line-height: 1.45;
-  }
-  footer.sources-card li::before {
-    content: "•";
-    position: absolute;
-    left: 0;
-    color: var(--accent);
-    font-weight: 800;
-  }
-</style>
+    .slider-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .slider-box input[type="range"] { width: 150px; accent-color: #1e3a8a; cursor: pointer; }
+    .year-badge {
+      background: #1e3a8a;
+      color: #ffffff;
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-weight: 700;
+      min-width: 68px;
+      text-align: center;
+    }
+
+    .chip-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .chip-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-right: 4px; }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      cursor: pointer;
+      user-select: none;
+      opacity: 0.45;
+      transition: all 0.15s ease;
+    }
+    .chip.active { opacity: 1; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .chip-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+    .chart-wrapper { width: 100%; overflow: hidden; }
+    svg { width: 100%; height: auto; display: block; }
+
+    .legend-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #334155;
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+    .legend-line { width: 24px; height: 3px; display: inline-block; }
+    .legend-line.el { background: #1e3a8a; }
+    .legend-line.eu { border-top: 3px dotted #16a34a; height: 0; }
+    .legend-line.us { border-top: 3px dashed #991b1b; height: 0; }
+
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .readout-item {
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left-width: 4px;
+    }
+    .readout-title { font-size: 0.74rem; color: var(--muted); font-weight: 700; }
+    .readout-val { font-size: 1.05rem; font-weight: 800; margin-top: 2px; }
+    .readout-sub { font-size: 0.71rem; color: #64748b; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .info-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+    }
+    .info-box h3 { font-size: 1rem; margin-bottom: 8px; color: #0f172a; }
+    .info-box ul { padding-left: 18px; font-size: 0.88rem; color: #334155; }
+    .info-box li { margin-bottom: 6px; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; margin-top: 6px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+
+    .sources-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-top: 22px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .sources-card h3 { font-size: 1.02rem; margin-bottom: 10px; color: #0f172a; }
+    .sources-list { list-style: none; padding: 0; }
+    .sources-list li {
+      padding: 9px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.85rem;
+      color: #334155;
+      line-height: 1.5;
+    }
+    .sources-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .sources-list a {
+      color: #1d4ed8;
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px dashed #93c5fd;
+      transition: color 0.15s ease;
+    }
+    .sources-list a:hover { color: #1e3a8a; border-bottom-style: solid; }
+
+    @media (max-width: 640px) {
+      h1 { font-size: 1.42rem; }
+      .card { padding: 14px; }
+      .controls-top { flex-direction: column; align-items: flex-start; }
+      .slider-box { width: 100%; justify-content: space-between; }
+      .slider-box input[type="range"] { flex: 1; }
+    }
+  </style>
 </head>
 <body>
-<div class="container">
+  <div class="container">
+    <header>
+      <div class="badge">Πλήρης Δημογραφική Ανάλυση &amp; Σύγκριση</div>
+      <h1>Πόσοι γάμοι καταλήγουν σε διαζύγιο;<br>Ελλάδα vs Ευρωπαϊκή Ένωση vs ΗΠΑ (1950s–2010s)</h1>
+      <p>Διαδραστική σύγκριση της έρευνας του <strong>Γιώργου Κοντογιάννη</strong> (Ελλάδα), των μέσων όρων της <strong>Ευρωπαϊκής Ένωσης (Eurostat)</strong> και των δεδομένων του <strong>Institute for Family Studies (ΗΠΑ)</strong>.</p>
+    </header>
 
-  <header>
-    <span class="badge">Πλήρης Δημογραφική Ανάλυση &amp; Σύγκριση</span>
-    <h1>Πόσοι γάμοι καταλήγουν σε διαζύγιο;<br>Ελλάδα vs Ευρωπαϊκή Ένωση vs ΗΠΑ (1950s–2010s)</h1>
-    <p class="subtitle">
-      Διαδραστική σύγκριση της έρευνας του <strong>Γιώργου Κοντογιάννη</strong> (Ελλάδα), των μέσων όρων της <strong>Ευρωπαϊκής Ένωσης (Eurostat)</strong> και των δεδομένων του <strong>Institute for Family Studies (ΗΠΑ)</strong>.
-    </p>
-  </header>
-
-  <section class="trend-banner">
-    <div class="trend-card trend-gr">
-      <div class="trend-header">
-        <span class="trend-title">🇬🇷 Ελλάδα (Μπλε)</span>
-        <span class="trend-arrow">↗ Άνοδος &amp; Σύγκλιση (10% → ~30%)</span>
+    <div class="summary-grid">
+      <div class="summary-card el">
+        <div class="summary-title">🇬🇷 Ελλάδα (Μπλε)</div>
+        <div class="summary-stat">↗ Άνοδος &amp; Σύγκλιση (10% → ~30%)</div>
+        <p>Ξεκίνησε το 1972 πολύ χαμηλότερα από τον ευρωπαϊκό μέσο όρο (10% έναντι ~20% στην ΕΕ). Μετά το συναινετικό διαζύγιο (1983), υπερδιπλασιάστηκε στο 23% (τέλη '80) και εκτιμάται ότι αγγίζει το ~30% για τα τέλη '90.</p>
       </div>
-      <p>
-        Ξεκίνησε το 1972 πολύ χαμηλότερα από τον ευρωπαϊκό μέσο όρο (10% έναντι ~20% στην ΕΕ). Μετά το συναινετικό διαζύγιο (1983), τριπλασίασε το ποσοστό της εκτιμώμενη στο ~30% για τα τέλη '90.
-      </p>
-    </div>
-    <div class="trend-card trend-eu">
-      <div class="trend-header">
-        <span class="trend-title">🇪🇺 Ευρωπαϊκή Ένωση (Πράσινο)</span>
-        <span class="trend-arrow">↗ Κορύφωση '90s &amp; Σταθεροποίηση (~40%)</span>
+      <div class="summary-card eu">
+        <div class="summary-title">🇪🇺 Ευρωπαϊκή Ένωση (Πράσινο)</div>
+        <div class="summary-stat">↗ Κορύφωση '90s &amp; Σταθεροποίηση (~40%)</div>
+        <p>Ο μέσος όρος της ΕΕ ανέβηκε από ~20% (1970s) στο ~40–42% (1990s–2000s), καθώς οι μεταρρυθμίσεις του οικογενειακού δικαίου επεκτάθηκαν στον ευρωπαϊκό Νότο, πριν σταθεροποιηθεί.</p>
       </div>
-      <p>
-        Ο μέσος όρος της ΕΕ ανέβηκε από ~20% (1970s) στο ~40–42% (1990s–2000s), καθώς οι μεταρρυθμίσεις του οικογενειακού δικαίου επεκτάθηκαν στον ευρωπαϊκό Νότο, πριν σταθεροποιηθεί.
-      </p>
-    </div>
-    <div class="trend-card trend-us">
-      <div class="trend-header">
-        <span class="trend-title">🇺🇸 ΗΠΑ (Κόκκινο)</span>
-        <span class="trend-arrow">↘ Κορύφωση '70s &amp; Πτώση (51% → ~34%)</span>
-      </div>
-      <p>
-        Από το 30% των 1950s εκτινάχθηκαν στο 51% τη δεκαετία του 1970 και έκτοτε υποχωρούν σταθερά: οι γάμοι των 2010s κινούνται σε χαμηλό 60ετίας (18% στα 10 πρώτα έτη).
-      </p>
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>1. Διάγραμμα Αθροιστικής Πιθανότητας Διαζυγίου (Ανά Έτος Γάμου)</h2>
-    <p class="card-desc">
-      Κάθε καμπύλη σταματά στα <strong>πραγματικά έτη διάρκειας</strong> που έχει συμπληρώσει η αντίστοιχη γενιά γάμων μέχρι σήμερα (π.χ. 45 έτη για το 1970s, 35 έτη για το 1980s, 27 έτη για τα τέλη 1990s). Ενεργοποιήστε και τις δεκαετίες <strong>ΗΠΑ 1950s–1960s</strong> ή τις ενδιάμεσες γενιές από τα φίλτρα.
-    </p>
-
-    <div class="controls">
-      <div class="toggle-group">
-        <button class="toggle-btn active" id="btn-gr" onclick="toggleGroup('gr')">
-          <span class="dot" style="background:#1d4ed8"></span> Ελλάδα
-        </button>
-        <button class="toggle-btn active" id="btn-eu" onclick="toggleGroup('eu')">
-          <span class="dot" style="background:#16a34a"></span> Ε.Ε. (Μ.Ο.)
-        </button>
-        <button class="toggle-btn active" id="btn-us" onclick="toggleGroup('us')">
-          <span class="dot" style="background:#dc2626"></span> ΗΠΑ
-        </button>
-        <button class="preset-btn" onclick="applyDefaultPreset()">↺ Προεπιλογή (Άκρα)</button>
-        <button class="preset-btn" onclick="showAllSeries()">+ Όλες οι δεκαετίες</button>
-      </div>
-      <div class="slider-box">
-        <label for="yearSlider">Έτος γάμου: <span id="yearLabel" style="color:var(--accent)">10ό έτος</span></label>
-        <input type="range" id="yearSlider" min="1" max="45" value="10" oninput="updateChart()">
+      <div class="summary-card us">
+        <div class="summary-title">🇺🇸 ΗΠΑ (Κόκκινο)</div>
+        <div class="summary-stat">↘ Κορύφωση '70s &amp; Πτώση (51% → ~34%)</div>
+        <p>Από το 30% των 1950s εκτινάχθηκαν στο 51% τη δεκαετία του 1970 και έκτοτε υποχωρούν σταθερά: οι γάμοι των 2010s κινούνται σε χαμηλό 60ετίας (18% στα 10 πρώτα έτη).</p>
       </div>
     </div>
 
-    <div class="decade-filters" id="chipContainer"></div>
+    <div class="card">
+      <h2>1. Διάγραμμα Αθροιστικής Πιθανότητας Διαζυγίου (Ανά Έτος Γάμου)</h2>
+      <p class="card-subtitle">Κάθε καμπύλη σταματά στα <strong>πραγματικά έτη διάρκειας</strong> που έχει συμπληρώσει η αντίστοιχη γενιά γάμων μέχρι σήμερα (π.χ. 45–50 έτη για τα 1950s–1970s, 35 έτη για τα τέλη '80, 27 έτη για τα τέλη '90). Ενεργοποιήστε και τις δεκαετίες <strong>ΗΠΑ 1950s–1960s</strong> ή τις ενδιάμεσες γενιές από τα φίλτρα.</p>
 
-    <div class="chart-wrapper">
-      <svg id="chartSvg" viewBox="0 0 920 450" xmlns="http://www.w3.org/2000/svg"></svg>
-    </div>
-
-    <div class="chart-legend">
-      <span class="legend-item"><span class="legend-line" style="border-top-style:solid; border-top-color:#1d4ed8;"></span> Συνεχής (Μπλε): Ελλάδα</span>
-      <span class="legend-item"><span class="legend-line" style="border-top-style:dotted; border-top-color:#16a34a;"></span> Διάστικτη (Πράσινη): Ε.Ε. (Μ.Ο.)</span>
-      <span class="legend-item"><span class="legend-line" style="border-top-style:dashed; border-top-color:#dc2626;"></span> Διακεκομμένη (Κόκκινη): ΗΠΑ</span>
-    </div>
-
-    <div class="readout-grid" id="readoutGrid"></div>
-  </section>
-
-  <section class="card">
-    <h2>2. Γράφημα Γενικής Τάσης ανά Δεκαετία Γάμου (1950s → 2010s)</h2>
-    <p class="card-desc">
-      Η συνολική εικόνα από δεκαετία σε δεκαετία: η <strong>Ελλάδα</strong> (μπλε) συγκλίνει ανοδικά προς τον μέσο όρο της <strong>Ευρωπαϊκής Ένωσης</strong> (πράσινο), ενώ οι <strong>ΗΠΑ</strong> (κόκκινο) επιστρέφουν στα επίπεδα της δεκαετίας του 1950–1960.
-    </p>
-    <div class="chart-wrapper">
-      <svg id="trendSvg" viewBox="0 0 920 320" xmlns="http://www.w3.org/2000/svg"></svg>
-    </div>
-    <div class="chart-legend">
-      <span class="legend-item"><span class="legend-line" style="border-top-style:solid; border-top-color:#dc2626;"></span> ΗΠΑ (Άνοδος '50s–'70s, Πτώση έκτοτε)</span>
-      <span class="legend-item"><span class="legend-line" style="border-top-style:dotted; border-top-color:#16a34a;"></span> Ε.Ε. Μ.Ο. (Σταθεροποίηση)</span>
-      <span class="legend-item"><span class="legend-line" style="border-top-style:solid; border-top-color:#1d4ed8;"></span> Ελλάδα (Ανοδική σύγκλιση)</span>
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>3. Ευρωπαϊκός Βορράς vs Ευρωπαϊκός Νότος: Γιατί διαφέρει η Ε.Ε.;</h2>
-    <p class="card-desc">
-      Ο μέσος όρος της Ευρωπαϊκής Ένωσης κρύβει δύο εντελώς διαφορετικές ιστορικές ταχύτητες μεταξύ Βόρειας/Κεντρικής Ευρώπης και Μεσογείου:
-    </p>
-
-    <div class="chart-wrapper">
-      <svg id="northSouthSvg" viewBox="0 0 920 320" xmlns="http://www.w3.org/2000/svg"></svg>
-    </div>
-    <div class="chart-legend">
-      <span class="legend-item"><span class="legend-line" style="border-top-style:dashed; border-top-color:#0d9488;"></span> Ευρωπαϊκός Βορράς (Σκανδιναβία / Κεντρική Ε.Ε.)</span>
-      <span class="legend-item"><span class="legend-line" style="border-top-style:dotted; border-top-color:#d97706;"></span> Ευρωπαϊκός Νότος (Μ.Ο.)</span>
-      <span class="legend-item"><span class="legend-line" style="border-top-style:solid; border-top-color:#1d4ed8;"></span> Ελλάδα (Γ. Κοντογιάννης)</span>
-    </div>
-
-    <div class="ns-grid">
-      <div class="ns-card north">
-        <h3>🧭 Ευρωπαϊκός Βορράς (π.χ. Σουηδία, Δανία, Φινλανδία)</h3>
-        <ul>
-          <li><strong>Πρώιμη απελευθέρωση:</strong> Το διαζύγιο χωρίς υπαιτιότητα θεσπίστηκε ήδη από τις αρχές του 20ού αιώνα (1915–1920) και απλουστεύτηκε πλήρως τη δεκαετία του 1970.</li>
-          <li><strong>Υψηλά ποσοστά από νωρίς:</strong> Τη δεκαετία του 1970–1980 τα ποσοστά διαζυγίων ξεπερνούσαν ήδη το <strong>40%–50%</strong> (παρόμοια με τις ΗΠΑ).</li>
-          <li><strong>Σταθεροποίηση &amp; ελαφρά πτώση:</strong> Σήμερα κινούνται σταθερά γύρω στο <strong>45%–48%</strong>, ενώ πολλοί επιλέγουν εξαρχής ελεύθερη συμβίωση χωρίς γάμο.</li>
-        </ul>
+      <div class="controls-top">
+        <div class="btn-group">
+          <button class="toggle-btn active-el" id="btn-group-el">● Ελλάδα</button>
+          <button class="toggle-btn active-eu" id="btn-group-eu">● Ε.Ε. (Μ.Ο.)</button>
+          <button class="toggle-btn active-us" id="btn-group-us">● ΗΠΑ</button>
+          <button class="toggle-btn" id="btn-reset">↺ Προεπιλογή (Άκρα)</button>
+          <button class="toggle-btn" id="btn-all">+ Όλες οι δεκαετίες</button>
+        </div>
+        <div class="slider-box">
+          <label for="year-slider">Έτος γάμου:</label>
+          <input type="range" id="year-slider" min="1" max="50" value="10">
+          <span class="year-badge" id="year-display">10ό έτος</span>
+        </div>
       </div>
-      <div class="ns-card south">
-        <h3>☀️ Ευρωπαϊκός Νότος (Ελλάδα, Ιταλία, Ισπανία, Πορτογαλία)</h3>
-        <ul>
-          <li><strong>Καθυστερημένες μεταρρυθμίσεις:</strong> Το διαζύγιο νομιμοποιήθηκε στην Ιταλία το 1970, στην Ισπανία το 1981, ενώ στην Ελλάδα το συναινετικό διαζύγιο θεσπίστηκε το <strong>1983</strong>.</li>
-          <li><strong>Χαμηλή αφετηρία:</strong> Τη δεκαετία του 1970 μόλις το <strong>8%–12%</strong> των γάμων κατέληγε σε διαζύγιο λόγω ισχυρών οικογενειακών και θρησκευτικών δεσμών.</li>
-          <li><strong>Ταχεία σύγκλιση:</strong> Από τη δεκαετία του 1990 και μετά τα ποσοστά εκτινάχθηκαν στο <strong>30% (Ελλάδα)</strong> έως <strong>45%–50% (Ισπανία/Πορτογαλία)</strong>, ενώ η Ιταλία παρέμεινε χαμηλότερα (~25%–30%) λόγω χρονοβόρων διαδικασιών.</li>
-        </ul>
+
+      <div class="chip-bar" id="chip-container"></div>
+
+      <div class="chart-wrapper">
+        <svg id="cohort-chart" viewBox="0 0 920 440" role="img" aria-label="Διάγραμμα αθροιστικής πιθανότητας διαζυγίου"></svg>
+      </div>
+
+      <div class="legend-footer">
+        <div class="legend-item"><span class="legend-line el"></span> Συνεχής (Μπλε): Ελλάδα (Κοντογιάννης)</div>
+        <div class="legend-item"><span class="legend-line eu"></span> Διάστικτη (Πράσινη): Ε.Ε. (Μ.Ο. Eurostat)</div>
+        <div class="legend-item"><span class="legend-line us"></span> Διακεκομμένη (Κόκκινη): ΗΠΑ (IFS)</div>
+      </div>
+
+      <div class="readout-grid" id="readout-grid"></div>
+    </div>
+
+    <div class="card">
+      <h2>2. Γράφημα Γενικής Τάσης ανά Δεκαετία Γάμου (1950s → 2010s)</h2>
+      <p class="card-subtitle">Η συνολική εικόνα από δεκαετία σε δεκαετία: η <strong>Ελλάδα</strong> (μπλε) συγκλίνει ανοδικά προς τον μέσο όρο της <strong>Ευρωπαϊκής Ένωσης</strong> (πράσινο), ενώ οι <strong>ΗΠΑ</strong> (κόκκινο) επιστρέφουν στα επίπεδα της δεκαετίας του 1950–1960.</p>
+
+      <div class="chart-wrapper">
+        <svg id="trend-chart" viewBox="0 0 920 360" role="img" aria-label="Διάγραμμα γενικής τάσης διαζυγίων"></svg>
+      </div>
+
+      <div class="legend-footer">
+        <div class="legend-item"><span class="legend-line us"></span> ΗΠΑ (Άνοδος '50s–'70s, Πτώση έκτοτε)</div>
+        <div class="legend-item"><span class="legend-line eu"></span> Ε.Ε. Μ.Ο. (Σταθεροποίηση ~40%)</div>
+        <div class="legend-item"><span class="legend-line el"></span> Ελλάδα (Ανοδική σύγκλιση 10% → 23% → ~30%)</div>
       </div>
     </div>
-  </section>
 
-  <section class="card">
-    <h2>4. Αναλυτικός Πίνακας ανά Δεκαετία (Ελλάδα vs Ε.Ε. vs ΗΠΑ)</h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Δεκαετία Γάμου</th>
-            <th>🇬🇷 Ελλάδα (Κοντογιάννης)</th>
-            <th>🇪🇺 Ευρωπαϊκή Ένωση (Μ.Ο. Eurostat)</th>
-            <th>🇺🇸 ΗΠΑ (IFS)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>1950s</strong></td>
-            <td><em>Πριν την περίοδο της μελέτης (&lt;10%).</em></td>
-            <td><em>Πριν την ενιαία καταγραφή Eurostat.</em></td>
-            <td><strong>~30%</strong> (13% στα 10 έτη). Χαμηλά ποσοστά μεταπολεμικά.</td>
-          </tr>
-          <tr>
-            <td><strong>1960s</strong></td>
-            <td><em>Πριν την περίοδο της μελέτης (&lt;10%).</em></td>
-            <td><em>Πριν την ενιαία καταγραφή Eurostat.</em></td>
-            <td><strong>~42%</strong> (21% στα 10 έτη). Έναρξη απότομης ανόδου.</td>
-          </tr>
-          <tr>
-            <td><strong>1970s</strong></td>
-            <td><strong>~10%</strong> (γάμοι 1972). Πολύ χαμηλότερα από ΕΕ και ΗΠΑ.</td>
-            <td><strong>~20%</strong> (Βορράς ~42% vs Νότος ~10%).</td>
-            <td><strong>~51%</strong> (30% ήδη στα 10 έτη). Ιστορικό υψηλό.</td>
-          </tr>
-          <tr>
-            <td><strong>1980s</strong></td>
-            <td><strong>~17%</strong> (τέλη '80). Άνοδος μετά τον νόμο του 1983.</td>
-            <td><strong>~30%</strong>. Επέκταση συναινετικού διαζυγίου στην Ευρώπη.</td>
-            <td><strong>~49%</strong>. Παραμένει κοντά στον 1 στους 2 γάμους.</td>
-          </tr>
-          <tr>
-            <td><strong>1990s</strong></td>
-            <td><strong>~30%</strong> (τέλη '90, προβολή). <span class="tag-up">Τριπλασιασμός</span> από το 1972.</td>
-            <td><strong>~39%</strong>. Σταδιακή σύγκλιση Βορρά και Νότου.</td>
-            <td><strong>~47%</strong>. Έναρξη σταδιακής υποχώρησης.</td>
-          </tr>
-          <tr>
-            <td><strong>2000s</strong></td>
-            <td><em>Δεν έχει ολοκληρωθεί στη μελέτη.</em></td>
-            <td><strong>~42%</strong> (προβολή). Κορύφωση ευρωπαϊκού μέσου όρου.</td>
-            <td><strong>~40%</strong> (προβολή). Πτώση στα επίπεδα του 1960.</td>
-          </tr>
-          <tr>
-            <td><strong>2010s</strong></td>
-            <td><em>Δεν έχει ολοκληρωθεί στη μελέτη.</em></td>
-            <td><strong>~40%</strong> (προβολή / ~17% στα 10 έτη). Σταθεροποίηση.</td>
-            <td><strong>~34%</strong> (18% στα 10 έτη). <span class="tag-down">Χαμηλό 60ετίας</span>.</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="card">
+      <h2>3. Ευρωπαϊκός Βορράς vs Ευρωπαϊκός Νότος: Γιατί διαφέρει η Ε.Ε.;</h2>
+      <p class="card-subtitle">Όπως επισημαίνει και η μελέτη του Γ. Κοντογιάννη, ο μέσος όρος της Ευρωπαϊκής Ένωσης κρύβει δύο εντελώς διαφορετικές ιστορικές ταχύτητες μεταξύ Βόρειας/Κεντρικής Ευρώπης και Μεσογείου:</p>
+
+      <div class="chart-wrapper">
+        <svg id="europe-split-chart" viewBox="0 0 920 330" role="img" aria-label="Σύγκριση Ευρωπαϊκού Βορρά και Νότου"></svg>
+      </div>
+
+      <div class="legend-footer">
+        <div class="legend-item"><span class="legend-line" style="border-top:3px dashed #0d9488;height:0;"></span> Ευρωπαϊκός Βορράς (Σκανδιναβία / Κεντρική Ε.Ε.)</div>
+        <div class="legend-item"><span class="legend-line" style="background:#f59e0b;"></span> Ευρωπαϊκός Νότος (Μ.Ο. Μεσογείου)</div>
+        <div class="legend-item"><span class="legend-line el"></span> Ελλάδα (Γ. Κοντογιάννης)</div>
+      </div>
+
+      <div class="two-col">
+        <div class="info-box">
+          <h3>🧭 Ευρωπαϊκός Βορράς (π.χ. Σουηδία, Δανία, Φινλανδία)</h3>
+          <ul>
+            <li><strong>Πρώιμη απελευθέρωση:</strong> Το διαζύγιο χωρίς υπαιτιότητα θεσπίστηκε ήδη από τις αρχές του 20ού αιώνα (1915–1920) και απλουστεύτηκε πλήρως τη δεκαετία του 1970.</li>
+            <li><strong>Υψηλά ποσοστά από νωρίς:</strong> Ήδη από τις αρχές της δεκαετίας του 1990 πάνω από 4 στους 10 γάμους λύνονταν στη Σκανδιναβία, ενώ την τελευταία δεκαετία φτάνουν το <strong>37%–56%</strong>.</li>
+            <li><strong>Σταθεροποίηση &amp; ελεύθερη συμβίωση:</strong> Σήμερα κινούνται σταθερά γύρω στο <strong>45%–48%</strong>, ενώ πολλοί επιλέγουν εξαρχής συμβίωση εκτός γάμου.</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>☀️ Ευρωπαϊκός Νότος (Ελλάδα, Ιταλία, Ισπανία, Πορτογαλία)</h3>
+          <ul>
+            <li><strong>Καθυστερημένες μεταρρυθμίσεις:</strong> Το διαζύγιο νομιμοποιήθηκε στην Ιταλία το 1970, στην Ισπανία το 1981, ενώ στην Ελλάδα το συναινετικό διαζύγιο θεσπίστηκε το <strong>1983 (ν. 1329/1983)</strong>.</li>
+            <li><strong>Χαμηλή αφετηρία:</strong> Τη δεκαετία του 1970 μόλις το <strong>8%–12%</strong> των γάμων κατέληγε σε διαζύγιο λόγω ισχυρών οικογενειακών και θρησκευτικών δεσμών.</li>
+            <li><strong>Ταχεία σύγκλιση:</strong> Από τη δεκαετία του 1990 και μετά τα ποσοστά ανέβηκαν στο <strong>~30% (Ελλάδα)</strong> έως <strong>45%–50% (Ισπανία/Πορτογαλία)</strong>, ενώ η Ιταλία παρέμεινε χαμηλότερα (~30%).</li>
+          </ul>
+        </div>
+      </div>
     </div>
-  </section>
 
-  <footer class="sources-card">
-    <h3>📚 Πηγές &amp; Τεκμηρίωση Δεδομένων</h3>
-    <ul>
-      <li><strong>Ελλάδα:</strong> Γ. Κοντογιάννης (2022), <em>«Διαζύγια και διαζευξιμότητα στην Ελλάδα από τις αρχές της δεκαετίας του 1970»</em>, DIRAP Flash News #8, Εργαστήριο Δημογραφικών και Κοινωνικών Αναλύσεων (ΕΔΚΑ), Πανεπιστήμιο Θεσσαλίας.</li>
-      <li><strong>Ευρωπαϊκή Ένωση:</strong> Eurostat, <em>Marriage and divorce statistics</em> (βάση δεδομένων <code>demo_ndivdur</code> — δείκτες διαζευξιμότητας ανά διάρκεια γάμου και κράτος-μέλος).</li>
-      <li><strong>ΗΠΑ:</strong> Institute for Family Studies (IFS), <em>Divorce Is Falling For Today's Newlyweds</em> (Bailey, 2025 — ανάλυση δεδομένων U.S. Census Bureau SIPP 1950s–2010s).</li>
-    </ul>
-  </footer>
+    <div class="card">
+      <h2>4. Αναλυτικός Πίνακας ανά Δεκαετία (Ελλάδα vs Ε.Ε. vs ΗΠΑ)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Δεκαετία Γάμου</th>
+              <th>🇬🇷 Ελλάδα (Κοντογιάννης)</th>
+              <th>🇪🇺 Ευρωπαϊκή Ένωση (Μ.Ο. Eurostat)</th>
+              <th>🇺🇸 ΗΠΑ (IFS)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1950s</strong></td>
+              <td><em>Πριν την περίοδο της μελέτης (&lt;10%).</em></td>
+              <td><em>Πριν την ενιαία καταγραφή Eurostat.</em></td>
+              <td><strong>~30%</strong> (13% στα 10 έτη). Χαμηλά ποσοστά μεταπολεμικά.</td>
+            </tr>
+            <tr>
+              <td><strong>1960s</strong></td>
+              <td><em>Πριν την περίοδο της μελέτης (&lt;10%).</em></td>
+              <td><em>Πριν την ενιαία καταγραφή Eurostat.</em></td>
+              <td><strong>~42%</strong> (21% στα 10 έτη). Έναρξη απότομης ανόδου.</td>
+            </tr>
+            <tr>
+              <td><strong>1970s</strong></td>
+              <td><strong>10%</strong> (γάμοι 1972, τελική ένταση 1.034‰). Πολύ χαμηλότερα από ΕΕ και ΗΠΑ.</td>
+              <td><strong>~20%</strong> (Βορράς ~42% vs Νότος ~10%).</td>
+              <td><strong>~51%</strong> (30% ήδη στα 10 έτη). Ιστορικό υψηλό.</td>
+            </tr>
+            <tr>
+              <td><strong>1980s</strong></td>
+              <td><strong>23%</strong> (τέλη '80, κοορτή 1988: 2.275‰). Άνοδος μετά τον ν. 1329/1983.</td>
+              <td><strong>~30%</strong>. Επέκταση συναινετικού διαζυγίου στην Ευρώπη.</td>
+              <td><strong>~49%</strong>. Παραμένει κοντά στον 1 στους 2 γάμους.</td>
+            </tr>
+            <tr>
+              <td><strong>1990s</strong></td>
+              <td><strong>~30%</strong> (τέλη '90, προβολή). Τριπλασιασμός σε σχέση με το 1972.</td>
+              <td><strong>~39%</strong>. Σταδιακή σύγκλιση Βορρά και Νότου.</td>
+              <td><strong>~47%</strong>. Έναρξη σταδιακής υποχώρησης.</td>
+            </tr>
+            <tr>
+              <td><strong>2000s</strong></td>
+              <td><em>Δεν έχει ολοκληρωθεί στη μελέτη.</em></td>
+              <td><strong>~42%</strong> (προβολή). Κορύφωση ευρωπαϊκού μέσου όρου.</td>
+              <td><strong>~40%</strong> (προβολή). Πτώση στα επίπεδα του 1960.</td>
+            </tr>
+            <tr>
+              <td><strong>2010s</strong></td>
+              <td><em>Δεν έχει ολοκληρωθεί στη μελέτη.</em></td>
+              <td><strong>~40%</strong> (προβολή / ~17% στα 10 έτη). Σταθεροποίηση.</td>
+              <td><strong>~34%</strong> (18% στα 10 έτη). Χαμηλό 60ετίας.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
 
-</div>
+    <div class="sources-card">
+      <h3>📚 Πηγές &amp; Τεκμηρίωση Δεδομένων (Πατήστε για μετάβαση στην πηγή)</h3>
+      <ul class="sources-list">
+        <li>
+          <strong>🇬🇷 Ελλάδα:</strong> Γ. Κοντογιάννης (2022), <em>«Η εξέλιξη της λύσης των εγγάμων συμβιώσεων από τις αρχές της δεκαετίας του 1970 στην Ελλάδα»</em>, DIRAP Flash News #8, Εργαστήριο Δημογραφικών και Κοινωνικών Αναλύσεων (ΕΔΚΑ), Πανεπιστήμιο Θεσσαλίας.
+          <br>👉 <a href="https://www.researchgate.net/publication/359579605_DIRAP_FLASH_NEWS_8_2022_in_Greek_Divorces_and_divortiality_in_Greece_since_the_early_1970s" target="_blank" rel="noopener noreferrer">Διαβάστε τη μελέτη στο ResearchGate (DIRAP Flash News #8) ↗</a>
+        </li>
+        <li>
+          <strong>🇪🇺 Ευρωπαϊκή Ένωση:</strong> Eurostat, <em>Marriage and divorce statistics</em> (βάση δεδομένων <code>demo_ndivdur</code> — δείκτες διαζευξιμότητας ανά διάρκεια γάμου και κράτος-μέλος).
+          <br>👉 <a href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Marriage_and_divorce_statistics" target="_blank" rel="noopener noreferrer">Δείτε τα επίσημα στατιστικά της Eurostat ↗</a>
+        </li>
+        <li>
+          <strong>🇺🇸 ΗΠΑ:</strong> Institute for Family Studies (IFS), <em>Divorce Is Falling For Today's Newlyweds</em> (Grant Bailey, 4 Δεκεμβρίου 2025 — ανάλυση δεδομένων U.S. Census Bureau SIPP 1950s–2010s).
+          <br>👉 <a href="https://ifstudies.org/insights?id=3703" target="_blank" rel="noopener noreferrer">Διαβάστε το άρθρο στο Institute for Family Studies (IFS) ↗</a>
+        </li>
+      </ul>
+    </div>
+  </div>
 
-<script>
-  var state = { selectedYear: 10 };
+  <script>
+    (function() {
+      var COHORTS = [
+        { id: "el1972", country: "el", label: "Ελλάδα: Γάμοι 1972", shortLabel: "ΕΛ 1972 (10%)", ultimate: 10.3, rate: 0.105, maxYear: 50, color: "#60a5fa", dash: "", defaultOn: true, note: "Πραγματική κοορτή 1972: 1.034‰" },
+        { id: "el1980", country: "el", label: "Ελλάδα: Τέλη 1980", shortLabel: "ΕΛ '80s (23%)", ultimate: 23.0, rate: 0.098, maxYear: 38, color: "#2563eb", dash: "", defaultOn: false, note: "Κοορτή 1988: 2.275‰ (38 έτη)" },
+        { id: "el1990", country: "el", label: "Ελλάδα: Τέλη 1990", shortLabel: "ΕΛ '90s (~30% προβ.)", ultimate: 30.0, rate: 0.095, maxYear: 27, color: "#1e3a8a", dash: "", defaultOn: true, note: "Εκτίμηση τελικής έντασης ~30% (27 έτη)" },
 
-  function isMobile() {
-    return window.innerWidth < 680;
-  }
+        { id: "eu1970", country: "eu", label: "Ε.Ε.: 1970s (Μ.Ο.)", shortLabel: "ΕΕ 1970s (~20%)", ultimate: 20.0, rate: 0.115, maxYear: 50, color: "#4ade80", dash: "2,4", defaultOn: true, note: "Μ.Ο. ΕΕ 1970s (Βορράς 42% / Νότος 10%)" },
+        { id: "eu1990", country: "eu", label: "Ε.Ε.: 1990s (Μ.Ο.)", shortLabel: "ΕΕ 1990s (~39%)", ultimate: 39.0, rate: 0.105, maxYear: 30, color: "#16a34a", dash: "2,4", defaultOn: false, note: "Μ.Ο. ΕΕ 1990s (30 έτη παρατήρησης)" },
+        { id: "eu2010", country: "eu", label: "Ε.Ε.: 2010s (Μ.Ο.)", shortLabel: "ΕΕ 2010s", ultimate: 40.0, rate: 0.092, maxYear: 14, color: "#064e3b", dash: "2,4", defaultOn: true, note: "Μ.Ο. ΕΕ 2010s (14 έτη παρατήρησης)" },
 
-  function curveValue(year, maxVal, midpoint, steepness, maxYear) {
-    if (maxYear === undefined) maxYear = 45;
-    if (year > maxYear) return null;
-    if (year <= 1) return +(maxVal * 0.025).toFixed(1);
-    var raw = 1 / (1 + Math.exp(-steepness * (year - midpoint)));
-    var raw1 = 1 / (1 + Math.exp(-steepness * (1 - midpoint)));
-    var rawEnd = 1 / (1 + Math.exp(-steepness * (45 - midpoint)));
-    var norm = (raw - raw1) / (rawEnd - raw1);
-    return +(norm * maxVal).toFixed(1);
-  }
+        { id: "us1950", country: "us", label: "ΗΠΑ: 1950s", shortLabel: "ΗΠΑ 1950s (30%)", ultimate: 30.0, rate: 0.068, maxYear: 50, color: "#fda4af", dash: "7,4", defaultOn: false, note: "IFS: 30% στα 50 έτη" },
+        { id: "us1960", country: "us", label: "ΗΠΑ: 1960s", shortLabel: "ΗΠΑ 1960s (42%)", ultimate: 42.0, rate: 0.080, maxYear: 50, color: "#fb7185", dash: "7,4", defaultOn: false, note: "IFS: 42% στα 50 έτη" },
+        { id: "us1970", country: "us", label: "ΗΠΑ: 1970s", shortLabel: "ΗΠΑ 1970s (51%)", ultimate: 51.0, rate: 0.095, maxYear: 50, color: "#991b1b", dash: "7,4", defaultOn: true, note: "IFS: Ιστορικό υψηλό (51%)" },
+        { id: "us1980", country: "us", label: "ΗΠΑ: 1980s", shortLabel: "ΗΠΑ 1980s (49%)", ultimate: 49.0, rate: 0.092, maxYear: 42, color: "#dc2626", dash: "7,4", defaultOn: false, note: "IFS: ~49% στα 42 έτη" },
+        { id: "us1990", country: "us", label: "ΗΠΑ: 1990s", shortLabel: "ΗΠΑ 1990s (47%)", ultimate: 47.0, rate: 0.090, maxYear: 32, color: "#ef4444", dash: "7,4", defaultOn: false, note: "IFS: ~47% στα 32 έτη" },
+        { id: "us2000", country: "us", label: "ΗΠΑ: 2000s", shortLabel: "ΗΠΑ 2000s (~40%)", ultimate: 40.0, rate: 0.086, maxYear: 22, color: "#f43f5e", dash: "7,4", defaultOn: false, note: "IFS: ~35% στα 22 έτη (~40% προβ.)" },
+        { id: "us2010", country: "us", label: "ΗΠΑ: 2010s", shortLabel: "ΗΠΑ 2010s", ultimate: 34.0, rate: 0.084, maxYear: 14, color: "#be123c", dash: "7,4", defaultOn: true, note: "IFS: 18% στα 10 έτη (χαμηλό 60ετίας)" }
+      ];
 
-  var series = [
-    // GREECE (Realistic observation caps: 1972 -> 45 yrs, late 1980s -> 35 yrs, late 1990s -> 27 yrs)
-    { id: 'gr90', group: 'gr', defaultOn: true, active: true, label: 'Ελλάδα: Τέλη 1990 (~30% προβ.)', shortLabel: 'ΕΛ 1990s', mobileLabel: 'ΕΛ 90s', color: '#1d4ed8', dash: '', width: 3.6, fn: function(y) { return curveValue(y, 30.0, 12.5, 0.17, 27); } },
-    { id: 'gr80', group: 'gr', defaultOn: false, active: false, label: 'Ελλάδα: Τέλη 1980 (17%)', shortLabel: 'ΕΛ 1980s', mobileLabel: 'ΕΛ 80s', color: '#0284c7', dash: '', width: 3.1, fn: function(y) { return curveValue(y, 17.0, 12.0, 0.17, 35); } },
-    { id: 'gr70', group: 'gr', defaultOn: true, active: true, label: 'Ελλάδα: Γάμοι 1972 (10%)', shortLabel: 'ΕΛ 1972 (10%)', mobileLabel: 'ΕΛ 72', color: '#60a5fa', dash: '', width: 3.2, fn: function(y) { return curveValue(y, 10.0, 13.0, 0.16, 45); } },
-    // EU AVERAGE (Realistic observation caps: 1970s -> 45 yrs, 1990s -> 30 yrs, 2010s -> 14 yrs)
-    { id: 'eu10', group: 'eu', defaultOn: true, active: true, label: 'Ε.Ε. (Μ.Ο.): 2010s (~17% στα 10 έτη)', shortLabel: 'ΕΕ 2010s', mobileLabel: 'ΕΕ 10s', color: '#15803d', dash: '2 4', width: 3.4, fn: function(y) { return curveValue(y, 40.0, 11.8, 0.165, 14); } },
-    { id: 'eu90', group: 'eu', defaultOn: false, active: false, label: 'Ε.Ε. (Μ.Ο.): 1990s (~39%)', shortLabel: 'ΕΕ 1990s', mobileLabel: 'ΕΕ 90s', color: '#16a34a', dash: '2 4', width: 2.8, fn: function(y) { return curveValue(y, 39.0, 11.5, 0.165, 30); } },
-    { id: 'eu70', group: 'eu', defaultOn: true, active: true, label: 'Ε.Ε. (Μ.Ο.): 1970s (~20%)', shortLabel: 'ΕΕ 1970s (20%)', mobileLabel: 'ΕΕ 70s', color: '#4ade80', dash: '2 4', width: 3.2, fn: function(y) { return curveValue(y, 20.0, 12.2, 0.16, 45); } },
-    // USA (Realistic observation caps matching IFS SIPP chart)
-    { id: 'us50', group: 'us', defaultOn: false, active: false, label: 'ΗΠΑ: 1950s (~30%)', shortLabel: 'ΗΠΑ 1950s (30%)', mobileLabel: 'ΗΠΑ 50s', color: '#fda4af', dash: '7 4', width: 2.5, fn: function(y) { return curveValue(y, 30.0, 12.5, 0.15, 45); } },
-    { id: 'us60', group: 'us', defaultOn: false, active: false, label: 'ΗΠΑ: 1960s (~42%)', shortLabel: 'ΗΠΑ 1960s (42%)', mobileLabel: 'ΗΠΑ 60s', color: '#fb7185', dash: '7 4', width: 2.5, fn: function(y) { return curveValue(y, 42.0, 11.5, 0.155, 45); } },
-    { id: 'us70', group: 'us', defaultOn: true, active: true, label: 'ΗΠΑ: 1970s (~51%)', shortLabel: 'ΗΠΑ 1970s (51%)', mobileLabel: 'ΗΠΑ 70s', color: '#991b1b', dash: '7 4', width: 2.8, fn: function(y) { return curveValue(y, 51.0, 10.5, 0.16, 45); } },
-    { id: 'us80', group: 'us', defaultOn: false, active: false, label: 'ΗΠΑ: 1980s (~49%)', shortLabel: 'ΗΠΑ 1980s', mobileLabel: 'ΗΠΑ 80s', color: '#dc2626', dash: '7 4', width: 2.4, fn: function(y) { return curveValue(y, 49.0, 10.8, 0.16, 38); } },
-    { id: 'us90', group: 'us', defaultOn: false, active: false, label: 'ΗΠΑ: 1990s (~47%)', shortLabel: 'ΗΠΑ 1990s', mobileLabel: 'ΗΠΑ 90s', color: '#ef4444', dash: '7 4', width: 2.4, fn: function(y) { return curveValue(y, 47.0, 11.0, 0.16, 30); } },
-    { id: 'us00', group: 'us', defaultOn: false, active: false, label: 'ΗΠΑ: 2000s (~40% προβ.)', shortLabel: 'ΗΠΑ 2000s', mobileLabel: 'ΗΠΑ 00s', color: '#f87171', dash: '7 4', width: 2.5, fn: function(y) { return curveValue(y, 40.0, 11.2, 0.165, 22); } },
-    { id: 'us10', group: 'us', defaultOn: true, active: true, label: 'ΗΠΑ: 2010s (~18% στα 10 έτη)', shortLabel: 'ΗΠΑ 2010s', mobileLabel: 'ΗΠΑ 10s', color: '#e11d48', dash: '7 4', width: 3.2, fn: function(y) { return curveValue(y, 33.5, 11.5, 0.17, 14); } }
-  ];
+      var activeIds = {};
+      COHORTS.forEach(function(c) { activeIds[c.id] = c.defaultOn; });
+      var selectedYear = 10;
 
-  function applyDefaultPreset() {
-    for (var i = 0; i < series.length; i++) {
-      series[i].active = series[i].defaultOn;
-    }
-    syncGroupButtons();
-    renderChips();
-    updateChart();
-  }
-
-  function showAllSeries() {
-    for (var i = 0; i < series.length; i++) {
-      series[i].active = true;
-    }
-    syncGroupButtons();
-    renderChips();
-    updateChart();
-  }
-
-  function renderChips() {
-    var container = document.getElementById('chipContainer');
-    container.innerHTML = '';
-    var lbl = document.createElement('span');
-    lbl.className = 'lbl';
-    lbl.textContent = 'Επιλογή καμπυλών:';
-    container.appendChild(lbl);
-
-    for (var i = 0; i < series.length; i++) {
-      (function(s) {
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = s.active ? 'chip on' : 'chip';
-        btn.onclick = function() { toggleSeries(s.id); };
-
-        var dot = document.createElement('span');
-        dot.className = 'dot';
-        dot.style.background = s.color;
-        btn.appendChild(dot);
-
-        var txt = document.createTextNode(' ' + s.label.split(' (')[0]);
-        btn.appendChild(txt);
-        container.appendChild(btn);
-      })(series[i]);
-    }
-  }
-
-  function toggleSeries(id) {
-    var item = null;
-    for (var i = 0; i < series.length; i++) {
-      if (series[i].id === id) { item = series[i]; break; }
-    }
-    if (item) {
-      item.active = !item.active;
-      var anyActive = false;
-      for (var j = 0; j < series.length; j++) {
-        if (series[j].active) anyActive = true;
+      function getCumulative(cohort, t) {
+        if (t <= 1) return 0.4;
+        var norm = (1 - Math.exp(-cohort.rate * (t - 1))) / (1 - Math.exp(-cohort.rate * 49));
+        return cohort.ultimate * norm;
       }
-      if (!anyActive) item.active = true;
-      syncGroupButtons();
-      renderChips();
-      updateChart();
-    }
-  }
 
-  function toggleGroup(group) {
-    var anyOn = false;
-    for (var i = 0; i < series.length; i++) {
-      if (series[i].group === group && series[i].active) anyOn = true;
-    }
-    for (var j = 0; j < series.length; j++) {
-      if (series[j].group === group) {
-        series[j].active = anyOn ? false : series[j].defaultOn;
+      function svgEl(tag, attrs) {
+        var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        for (var k in attrs) {
+          if (Object.prototype.hasOwnProperty.call(attrs, k)) {
+            el.setAttribute(k, attrs[k]);
+          }
+        }
+        return el;
       }
-    }
-    var anyTotal = false;
-    for (var k = 0; k < series.length; k++) {
-      if (series[k].active) anyTotal = true;
-    }
-    if (!anyTotal) {
-      for (var m = 0; m < series.length; m++) {
-        if (series[m].group === 'gr') series[m].active = series[m].defaultOn;
+
+      function isMobile() {
+        return window.innerWidth < 640;
       }
-    }
-    syncGroupButtons();
-    renderChips();
-    updateChart();
-  }
 
-  function syncGroupButtons() {
-    var grOn = false, euOn = false, usOn = false;
-    for (var i = 0; i < series.length; i++) {
-      if (series[i].group === 'gr' && series[i].active) grOn = true;
-      if (series[i].group === 'eu' && series[i].active) euOn = true;
-      if (series[i].group === 'us' && series[i].active) usOn = true;
-    }
-    document.getElementById('btn-gr').className = grOn ? 'toggle-btn active' : 'toggle-btn';
-    document.getElementById('btn-eu').className = euOn ? 'toggle-btn active' : 'toggle-btn';
-    document.getElementById('btn-us').className = usOn ? 'toggle-btn active' : 'toggle-btn';
-  }
+      function renderChips() {
+        var container = document.getElementById("chip-container");
+        container.innerHTML = "";
+        var lbl = document.createElement("span");
+        lbl.className = "chip-label";
+        lbl.textContent = "Επιλογή καμπυλών:";
+        container.appendChild(lbl);
 
-  function updateChart() {
-    var slider = document.getElementById('yearSlider');
-    state.selectedYear = parseInt(slider.value, 10);
-    document.getElementById('yearLabel').textContent = state.selectedYear + 'ό έτος';
+        COHORTS.forEach(function(c) {
+          var isOn = !!activeIds[c.id];
+          var chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "chip" + (isOn ? " active" : "");
+          if (isOn) chip.style.borderColor = c.color;
 
-    var mob = isMobile();
-    var svg = document.getElementById('chartSvg');
-    var W = mob ? 480 : 920;
-    var H = mob ? 380 : 450;
-    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+          var dot = document.createElement("span");
+          dot.className = "chip-dot";
+          dot.style.background = c.color;
 
-    var padL = mob ? 42 : 55;
-    var padR = mob ? 76 : 145;
-    var padT = 22;
-    var padB = mob ? 46 : 52;
-    var plotW = W - padL - padR;
-    var plotH = H - padT - padB;
+          var txt = document.createTextNode(c.label);
+          chip.appendChild(dot);
+          chip.appendChild(txt);
 
-    var activeSeries = [];
-    var hasHigh = false;
-    for (var i = 0; i < series.length; i++) {
-      if (series[i].active) {
-        activeSeries.push(series[i]);
-        if (series[i].group === 'us' || series[i].id === 'eu90' || series[i].id === 'eu10') hasHigh = true;
+          chip.addEventListener("click", function() {
+            activeIds[c.id] = !activeIds[c.id];
+            updateAll();
+          });
+          container.appendChild(chip);
+        });
       }
-    }
-    var maxY = hasHigh ? 55 : 35;
 
-    function xPos(yr) { return padL + ((yr - 1) / 44) * plotW; }
-    function yPos(val) { return padT + plotH - (val / maxY) * plotH; }
+      function renderCohortChart() {
+        var svg = document.getElementById("cohort-chart");
+        svg.innerHTML = "";
+        var mob = isMobile();
+        var W = mob ? 500 : 920;
+        var H = mob ? 380 : 440;
+        svg.setAttribute("viewBox", "0 0 " + W + " " + H);
 
-    var html = '';
-    var stepY = hasHigh ? 10 : 5;
-    for (var v = 0; v <= maxY; v += stepY) {
-      var y = yPos(v);
-      html += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#e2e8f0" stroke-width="1"/>';
-      html += '<text x="' + (padL - 7) + '" y="' + (y + 4) + '" text-anchor="end" font-size="12" fill="#64748b">' + v + '%</text>';
-    }
+        var pad = mob
+          ? { top: 24, right: 95, bottom: 48, left: 46 }
+          : { top: 26, right: 165, bottom: 52, left: 62 };
+        var plotW = W - pad.left - pad.right;
+        var plotH = H - pad.top - pad.bottom;
+        var maxY = 58;
+        var fs = mob ? 12.5 : 12;
 
-    var xTicks = mob ? [1, 10, 20, 30, 40, 45] : [1, 5, 10, 15, 20, 25, 30, 35, 40, 45];
-    for (var t = 0; t < xTicks.length; t++) {
-      var yr = xTicks[t];
-      var x = xPos(yr);
-      html += '<line x1="' + x + '" y1="' + padT + '" x2="' + x + '" y2="' + (padT + plotH) + '" stroke="#f1f5f9" stroke-width="1"/>';
-      html += '<text x="' + x + '" y="' + (padT + plotH + 19) + '" text-anchor="middle" font-size="12" fill="#64748b">' + yr + '</text>';
-    }
+        function xScale(yr) { return pad.left + ((yr - 1) / 49) * plotW; }
+        function yScale(pct) { return pad.top + plotH - (pct / maxY) * plotH; }
 
-    html += '<text x="' + (padL + plotW / 2) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Έτη διάρκειας γάμου</text>';
-    if (!mob) {
-      html += '<text x="16" y="' + (padT + plotH / 2) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#334155" transform="rotate(-90 16 ' + (padT + plotH / 2) + ')">Αθροιστικό ποσοστό διαζυγίων (%)</text>';
-    }
+        for (var p = 0; p <= 50; p += 10) {
+          var y = yScale(p);
+          svg.appendChild(svgEl("line", { x1: pad.left, y1: y, x2: pad.left + plotW, y2: y, stroke: p === 0 ? "#94a3b8" : "#e2e8f0", "stroke-width": 1 }));
+          var yt = svgEl("text", { x: pad.left - 8, y: y + 4, "text-anchor": "end", fill: "#64748b", "font-size": fs, "font-weight": "600" });
+          yt.textContent = p + "%";
+          svg.appendChild(yt);
+        }
 
-    var selX = xPos(state.selectedYear);
-    html += '<line x1="' + selX + '" y1="' + padT + '" x2="' + selX + '" y2="' + (padT + plotH) + '" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4 4"/>';
+        [1, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50].forEach(function(yr) {
+          var x = xScale(yr);
+          svg.appendChild(svgEl("line", { x1: x, y1: pad.top, x2: x, y2: pad.top + plotH, stroke: "#f1f5f9", "stroke-width": 1 }));
+          var xt = svgEl("text", { x: x, y: pad.top + plotH + 20, "text-anchor": "middle", fill: "#64748b", "font-size": fs, "font-weight": "600" });
+          xt.textContent = yr;
+          svg.appendChild(xt);
+        });
 
-    var endLabels = [];
+        var xTitle = svgEl("text", { x: pad.left + plotW / 2, y: H - 10, "text-anchor": "middle", fill: "#334155", "font-size": mob ? 13 : 13, "font-weight": "700" });
+        xTitle.textContent = "Έτη διάρκειας γάμου";
+        svg.appendChild(xTitle);
 
-    for (var sIdx = 0; sIdx < activeSeries.length; sIdx++) {
-      var s = activeSeries[sIdx];
-      var d = '';
-      var lastX = 0, lastY = 0;
-      for (var yIdx = 1; yIdx <= 45; yIdx++) {
-        var val = s.fn(yIdx);
-        if (val === null) break;
-        var px = xPos(yIdx);
-        var py = yPos(val);
-        d += (yIdx === 1 ? 'M ' + px + ' ' + py : ' L ' + px + ' ' + py);
-        lastX = px; lastY = py;
+        if (!mob) {
+          var yTitle = svgEl("text", { x: 16, y: pad.top + plotH / 2, transform: "rotate(-90 16 " + (pad.top + plotH / 2) + ")", "text-anchor": "middle", fill: "#334155", "font-size": 13, "font-weight": "700" });
+          yTitle.textContent = "Αθροιστικό ποσοστό διαζυγίων (%)";
+          svg.appendChild(yTitle);
+        }
+
+        var sx = xScale(selectedYear);
+        svg.appendChild(svgEl("line", { x1: sx, y1: pad.top, x2: sx, y2: pad.top + plotH, stroke: "#94a3b8", "stroke-width": 1.5, "stroke-dasharray": "4,4" }));
+
+        var labelPositions = [];
+
+        COHORTS.forEach(function(c) {
+          if (!activeIds[c.id]) return;
+
+          var pts = [];
+          for (var t = 1; t <= c.maxYear; t++) {
+            pts.push(xScale(t).toFixed(1) + "," + yScale(getCumulative(c, t)).toFixed(1));
+          }
+
+          var pathAttrs = { d: "M " + pts.join(" L "), fill: "none", stroke: c.color, "stroke-width": c.country === "el" ? 3.2 : 2.6, "stroke-linecap": "round" };
+          if (c.dash) pathAttrs["stroke-dasharray"] = c.dash;
+          svg.appendChild(svgEl("path", pathAttrs));
+
+          var endX = xScale(c.maxYear);
+          var endY = yScale(getCumulative(c, c.maxYear));
+          svg.appendChild(svgEl("circle", { cx: endX, cy: endY, r: 3.5, fill: c.color }));
+
+          var adjY = endY + 4;
+          labelPositions.sort(function(a, b) { return a - b; });
+          for (var i = 0; i < labelPositions.length; i++) {
+            if (Math.abs(adjY - labelPositions[i]) < 14) {
+              adjY = labelPositions[i] + 14;
+            }
+          }
+          labelPositions.push(adjY);
+
+          var endLbl = svgEl("text", { x: endX + 6, y: adjY, fill: c.color, "font-size": mob ? 11 : 11.5, "font-weight": "700" });
+          endLbl.textContent = c.shortLabel;
+          svg.appendChild(endLbl);
+
+          if (selectedYear <= c.maxYear) {
+            var curVal = getCumulative(c, selectedYear);
+            svg.appendChild(svgEl("circle", { cx: sx, cy: yScale(curVal), r: 4.8, fill: c.color, stroke: "#ffffff", "stroke-width": 1.8 }));
+          }
+        });
       }
-      var dashAttr = s.dash ? 'stroke-dasharray="' + s.dash + '"' : '';
-      html += '<path d="' + d + '" fill="none" stroke="' + s.color + '" stroke-width="' + s.width + '" ' + dashAttr + ' stroke-linecap="round"/>';
-      endLabels.push({ x: lastX + 6, y: lastY + 4, text: mob ? s.mobileLabel : s.shortLabel, color: s.color });
 
-      var curVal = s.fn(state.selectedYear);
-      if (curVal !== null) {
-        var cy = yPos(curVal);
-        html += '<circle cx="' + selX + '" cy="' + cy + '" r="5.5" fill="' + s.color + '" stroke="#ffffff" stroke-width="2"/>';
+      function renderReadouts() {
+        var grid = document.getElementById("readout-grid");
+        grid.innerHTML = "";
+        COHORTS.forEach(function(c) {
+          if (!activeIds[c.id]) return;
+          var item = document.createElement("div");
+          item.className = "readout-item";
+          item.style.borderLeftColor = c.color;
+
+          var tDiv = document.createElement("div");
+          tDiv.className = "readout-title";
+          tDiv.textContent = c.label;
+
+          var vDiv = document.createElement("div");
+          vDiv.className = "readout-val";
+          vDiv.style.color = c.color;
+
+          var sDiv = document.createElement("div");
+          sDiv.className = "readout-sub";
+
+          if (selectedYear <= c.maxYear) {
+            vDiv.textContent = getCumulative(c, selectedYear).toFixed(1) + "%";
+            sDiv.textContent = "στο " + selectedYear + "ό έτος • " + c.note;
+          } else {
+            vDiv.textContent = "—";
+            sDiv.textContent = "Όριο παρατήρησης: " + c.maxYear + " έτη (" + c.note + ")";
+          }
+
+          item.appendChild(tDiv);
+          item.appendChild(vDiv);
+          item.appendChild(sDiv);
+          grid.appendChild(item);
+        });
       }
-    }
 
-    endLabels.sort(function(a, b) { return a.y - b.y; });
-    for (var l = 1; l < endLabels.length; l++) {
-      if (Math.abs(endLabels[l].x - endLabels[l - 1].x) < 75 && (endLabels[l].y - endLabels[l - 1].y) < 15) {
-        endLabels[l].y = endLabels[l - 1].y + 15;
+      function renderTrendChart() {
+        var svg = document.getElementById("trend-chart");
+        svg.innerHTML = "";
+        var mob = isMobile();
+        var W = mob ? 500 : 920;
+        var H = mob ? 330 : 360;
+        svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+
+        var pad = mob
+          ? { top: 28, right: 32, bottom: 48, left: 46 }
+          : { top: 30, right: 60, bottom: 52, left: 62 };
+        var plotW = W - pad.left - pad.right;
+        var plotH = H - pad.top - pad.bottom;
+        var decades = ["1950s", "1960s", "1970s", "1980s", "1990s", "2000s", "2010s"];
+        var fs = mob ? 12.5 : 12.5;
+
+        function xScale(idx) { return pad.left + (idx / (decades.length - 1)) * plotW; }
+        function yScale(pct) { return pad.top + plotH - (pct / 60) * plotH; }
+
+        for (var p = 0; p <= 60; p += 10) {
+          var y = yScale(p);
+          svg.appendChild(svgEl("line", { x1: pad.left, y1: y, x2: pad.left + plotW, y2: y, stroke: p === 0 ? "#94a3b8" : "#e2e8f0", "stroke-width": 1 }));
+          var yt = svgEl("text", { x: pad.left - 8, y: y + 4, "text-anchor": "end", fill: "#64748b", "font-size": fs, "font-weight": "600" });
+          yt.textContent = p + "%";
+          svg.appendChild(yt);
+        }
+
+        decades.forEach(function(d, idx) {
+          var x = xScale(idx);
+          svg.appendChild(svgEl("line", { x1: x, y1: pad.top, x2: x, y2: pad.top + plotH, stroke: "#f1f5f9", "stroke-width": 1 }));
+          var xt = svgEl("text", { x: x, y: pad.top + plotH + 22, "text-anchor": "middle", fill: "#334155", "font-size": fs, "font-weight": "700" });
+          xt.textContent = d;
+          svg.appendChild(xt);
+        });
+
+        var series = [
+          { color: "#991b1b", dash: "7,4", labelOffset: -11, points: [{ i: 0, v: 30 }, { i: 1, v: 42 }, { i: 2, v: 51 }, { i: 3, v: 49 }, { i: 4, v: 47 }, { i: 5, v: 40 }, { i: 6, v: 34 }] },
+          { color: "#16a34a", dash: "2,4", labelOffset: 17, points: [{ i: 2, v: 20 }, { i: 3, v: 30 }, { i: 4, v: 39 }, { i: 5, v: 42 }, { i: 6, v: 40 }] },
+          { color: "#1e3a8a", dash: "", labelOffset: -11, points: [{ i: 2, v: 10 }, { i: 3, v: 23 }, { i: 4, v: 30 }] }
+        ];
+
+        series.forEach(function(s) {
+          var pathD = s.points.map(function(pt, k) {
+            return (k === 0 ? "M " : "L ") + xScale(pt.i).toFixed(1) + "," + yScale(pt.v).toFixed(1);
+          }).join(" ");
+          var attrs = { d: pathD, fill: "none", stroke: s.color, "stroke-width": 3.5, "stroke-linecap": "round" };
+          if (s.dash) attrs["stroke-dasharray"] = s.dash;
+          svg.appendChild(svgEl("path", attrs));
+
+          s.points.forEach(function(pt) {
+            var cx = xScale(pt.i);
+            var cy = yScale(pt.v);
+            svg.appendChild(svgEl("circle", { cx: cx, cy: cy, r: 5, fill: s.color, stroke: "#ffffff", "stroke-width": 2 }));
+            var lbl = svgEl("text", { x: cx, y: cy + s.labelOffset, "text-anchor": "middle", fill: s.color, "font-size": mob ? 12 : 12.5, "font-weight": "800" });
+            lbl.textContent = pt.v + "%";
+            svg.appendChild(lbl);
+          });
+        });
       }
-    }
-    for (var l2 = 0; l2 < endLabels.length; l2++) {
-      var lbl = endLabels[l2];
-      html += '<text x="' + lbl.x + '" y="' + lbl.y + '" font-size="11.5" font-weight="700" fill="' + lbl.color + '">' + lbl.text + '</text>';
-    }
 
-    svg.innerHTML = html;
+      function renderEuropeSplitChart() {
+        var svg = document.getElementById("europe-split-chart");
+        svg.innerHTML = "";
+        var mob = isMobile();
+        var W = mob ? 500 : 920;
+        var H = mob ? 310 : 330;
+        svg.setAttribute("viewBox", "0 0 " + W + " " + H);
 
-    var grid = document.getElementById('readoutGrid');
-    var gridHtml = '';
-    for (var r = 0; r < activeSeries.length; r++) {
-      var rs = activeSeries[r];
-      var rval = rs.fn(state.selectedYear);
-      var display = rval !== null ? rval + '%' : 'Δεν έχουν συμπληρωθεί ακόμη';
-      var fSize = rval !== null ? '1.2rem' : '0.84rem';
-      gridHtml += '<div class="readout-item" style="border-top: 3px solid ' + rs.color + '">' +
-                    '<div class="readout-label">' + rs.label + '</div>' +
-                    '<div class="readout-val" style="color:' + rs.color + '; font-size:' + fSize + '">' + display + '</div>' +
-                  '</div>';
-    }
-    grid.innerHTML = gridHtml;
-  }
+        var pad = mob
+          ? { top: 26, right: 32, bottom: 46, left: 46 }
+          : { top: 28, right: 60, bottom: 48, left: 62 };
+        var plotW = W - pad.left - pad.right;
+        var plotH = H - pad.top - pad.bottom;
+        var decades = ["1970s", "1980s", "1990s", "2000s", "2010s"];
+        var fs = mob ? 12.5 : 12.5;
 
-  function renderTrendChart() {
-    var mob = isMobile();
-    var svg = document.getElementById('trendSvg');
-    var W = mob ? 480 : 920;
-    var H = mob ? 310 : 320;
-    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        function xScale(idx) { return pad.left + (idx / (decades.length - 1)) * plotW; }
+        function yScale(pct) { return pad.top + plotH - (pct / 60) * plotH; }
 
-    var padL = mob ? 42 : 65;
-    var padR = mob ? 28 : 65;
-    var padT = 28;
-    var padB = 50;
-    var plotW = W - padL - padR;
-    var plotH = H - padT - padB;
-    var maxY = 60;
+        for (var p = 0; p <= 60; p += 10) {
+          var y = yScale(p);
+          svg.appendChild(svgEl("line", { x1: pad.left, y1: y, x2: pad.left + plotW, y2: y, stroke: p === 0 ? "#94a3b8" : "#e2e8f0", "stroke-width": 1 }));
+          var yt = svgEl("text", { x: pad.left - 8, y: y + 4, "text-anchor": "end", fill: "#64748b", "font-size": fs, "font-weight": "600" });
+          yt.textContent = p + "%";
+          svg.appendChild(yt);
+        }
 
-    var decades = ['1950s', '1960s', '1970s', '1980s', '1990s', '2000s', '2010s'];
-    var grFinal = [null, null, 10, 17, 30, null, null];
-    var euFinal = [null, null, 20, 30, 39, 42, 40];
-    var usFinal = [30, 42, 51, 49, 47, 40, 34];
+        decades.forEach(function(d, idx) {
+          var x = xScale(idx);
+          var xt = svgEl("text", { x: x, y: pad.top + plotH + 22, "text-anchor": "middle", fill: "#334155", "font-size": fs, "font-weight": "700" });
+          xt.textContent = d;
+          svg.appendChild(xt);
+        });
 
-    function xPos(i) { return padL + (i / (decades.length - 1)) * plotW; }
-    function yPos(v) { return padT + plotH - (v / maxY) * plotH; }
+        var series = [
+          { color: "#0d9488", dash: "6,4", labelOffset: -11, points: [{ i: 0, v: 42 }, { i: 1, v: 46 }, { i: 2, v: 49 }, { i: 3, v: 48 }, { i: 4, v: 46 }] },
+          { color: "#f59e0b", dash: "", labelOffset: -11, points: [{ i: 0, v: 10 }, { i: 1, v: 18 }, { i: 2, v: 29 }, { i: 3, v: 36 }, { i: 4, v: 37 }] },
+          { color: "#1e3a8a", dash: "", labelOffset: 17, points: [{ i: 0, v: 10 }, { i: 1, v: 23 }, { i: 2, v: 30 }] }
+        ];
 
-    var html = '';
+        series.forEach(function(s) {
+          var pathD = s.points.map(function(pt, k) {
+            return (k === 0 ? "M " : "L ") + xScale(pt.i).toFixed(1) + "," + yScale(pt.v).toFixed(1);
+          }).join(" ");
+          var attrs = { d: pathD, fill: "none", stroke: s.color, "stroke-width": 3.4, "stroke-linecap": "round" };
+          if (s.dash) attrs["stroke-dasharray"] = s.dash;
+          svg.appendChild(svgEl("path", attrs));
 
-    for (var v = 0; v <= maxY; v += 10) {
-      var y = yPos(v);
-      html += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#e2e8f0" stroke-width="1"/>';
-      html += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="12" fill="#64748b">' + v + '%</text>';
-    }
+          s.points.forEach(function(pt) {
+            var cx = xScale(pt.i);
+            var cy = yScale(pt.v);
+            svg.appendChild(svgEl("circle", { cx: cx, cy: cy, r: 4.8, fill: s.color, stroke: "#ffffff", "stroke-width": 1.8 }));
+            var lbl = svgEl("text", { x: cx, y: cy + s.labelOffset, "text-anchor": "middle", fill: s.color, "font-size": mob ? 11.5 : 12, "font-weight": "800" });
+            lbl.textContent = pt.v + "%";
+            svg.appendChild(lbl);
+          });
+        });
+      }
 
-    for (var d = 0; d < decades.length; d++) {
-      var x = xPos(d);
-      html += '<line x1="' + x + '" y1="' + padT + '" x2="' + x + '" y2="' + (padT + plotH) + '" stroke="#f1f5f9" stroke-width="1"/>';
-      html += '<text x="' + x + '" y="' + (padT + plotH + 22) + '" text-anchor="middle" font-size="' + (mob ? 11.5 : 12.5) + '" font-weight="700" fill="#334155">' + decades[d] + '</text>';
-    }
+      function updateGroupButtons() {
+        var elOn = COHORTS.some(function(c) { return c.country === "el" && activeIds[c.id]; });
+        var euOn = COHORTS.some(function(c) { return c.country === "eu" && activeIds[c.id]; });
+        var usOn = COHORTS.some(function(c) { return c.country === "us" && activeIds[c.id]; });
+        document.getElementById("btn-group-el").className = "toggle-btn" + (elOn ? " active-el" : "");
+        document.getElementById("btn-group-eu").className = "toggle-btn" + (euOn ? " active-eu" : "");
+        document.getElementById("btn-group-us").className = "toggle-btn" + (usOn ? " active-us" : "");
+      }
 
-    html += '<text x="' + (padL + plotW / 2) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="#475569">Δεκαετία τέλεσης γάμου</text>';
-    if (!mob) {
-      html += '<text x="18" y="' + (padT + plotH / 2) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#334155" transform="rotate(-90 18 ' + (padT + plotH / 2) + ')">Συνολικό ποσοστό διαζυγίων (%)</text>';
-    }
+      function updateAll() {
+        renderChips();
+        updateGroupButtons();
+        renderCohortChart();
+        renderReadouts();
+        renderTrendChart();
+        renderEuropeSplitChart();
+      }
 
-    // US Trend line (Red)
-    var usPath = '';
-    for (var i = 0; i < usFinal.length; i++) {
-      usPath += (i === 0 ? 'M ' : ' L ') + xPos(i) + ' ' + yPos(usFinal[i]);
-    }
-    html += '<path d="' + usPath + '" fill="none" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>';
-    for (var i2 = 0; i2 < usFinal.length; i2++) {
-      var ux = xPos(i2), uy = yPos(usFinal[i2]);
-      var isProj = i2 >= 5;
-      var yOffset = (i2 === 6) ? 22 : -12;
-      html += '<circle cx="' + ux + '" cy="' + uy + '" r="6.5" fill="' + (isProj ? '#ffffff' : '#dc2626') + '" stroke="#dc2626" stroke-width="3"/>';
-      html += '<text x="' + ux + '" y="' + (uy + yOffset) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#b91c1c">' + usFinal[i2] + '%' + (isProj ? '*' : '') + '</text>';
-    }
+      document.getElementById("btn-group-el").addEventListener("click", function() {
+        var anyOn = COHORTS.some(function(c) { return c.country === "el" && activeIds[c.id]; });
+        COHORTS.forEach(function(c) { if (c.country === "el") activeIds[c.id] = anyOn ? false : c.defaultOn; });
+        updateAll();
+      });
 
-    // EU Trend line (Green)
-    var euPath = '';
-    var euStarted = false;
-    for (var j = 0; j < euFinal.length; j++) {
-      if (euFinal[j] === null) continue;
-      euPath += (!euStarted ? 'M ' : ' L ') + xPos(j) + ' ' + yPos(euFinal[j]);
-      euStarted = true;
-    }
-    html += '<path d="' + euPath + '" fill="none" stroke="#16a34a" stroke-width="4" stroke-dasharray="3 5" stroke-linecap="round"/>';
-    for (var j2 = 0; j2 < euFinal.length; j2++) {
-      if (euFinal[j2] === null) continue;
-      var ex = xPos(j2), ey = yPos(euFinal[j2]);
-      var eProj = j2 >= 5;
-      var eOffset = (j2 === 5) ? -14 : -12;
-      html += '<circle cx="' + ex + '" cy="' + ey + '" r="6.5" fill="' + (eProj ? '#ffffff' : '#16a34a') + '" stroke="#16a34a" stroke-width="3"/>';
-      html += '<text x="' + ex + '" y="' + (ey + eOffset) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">' + euFinal[j2] + '%' + (eProj ? '*' : '') + '</text>';
-    }
+      document.getElementById("btn-group-eu").addEventListener("click", function() {
+        var anyOn = COHORTS.some(function(c) { return c.country === "eu" && activeIds[c.id]; });
+        COHORTS.forEach(function(c) { if (c.country === "eu") activeIds[c.id] = anyOn ? false : c.defaultOn; });
+        updateAll();
+      });
 
-    // GR Trend line (Blue)
-    var grPath = '';
-    var grStarted = false;
-    for (var k = 0; k < grFinal.length; k++) {
-      if (grFinal[k] === null) continue;
-      grPath += (!grStarted ? 'M ' : ' L ') + xPos(k) + ' ' + yPos(grFinal[k]);
-      grStarted = true;
-    }
-    html += '<path d="' + grPath + '" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/>';
-    for (var k2 = 0; k2 < grFinal.length; k2++) {
-      if (grFinal[k2] === null) continue;
-      var gx = xPos(k2), gy = yPos(grFinal[k2]);
-      var gProj = k2 === 4;
-      html += '<circle cx="' + gx + '" cy="' + gy + '" r="6.5" fill="' + (gProj ? '#ffffff' : '#1d4ed8') + '" stroke="#1d4ed8" stroke-width="3"/>';
-      html += '<text x="' + gx + '" y="' + (gy + 22) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#1e40af">' + grFinal[k2] + '%' + (gProj ? '*' : '') + '</text>';
-    }
+      document.getElementById("btn-group-us").addEventListener("click", function() {
+        var anyOn = COHORTS.some(function(c) { return c.country === "us" && activeIds[c.id]; });
+        COHORTS.forEach(function(c) { if (c.country === "us") activeIds[c.id] = anyOn ? false : c.defaultOn; });
+        updateAll();
+      });
 
-    svg.innerHTML = html;
-  }
+      document.getElementById("btn-reset").addEventListener("click", function() {
+        COHORTS.forEach(function(c) { activeIds[c.id] = c.defaultOn; });
+        updateAll();
+      });
 
-  function renderNorthSouthChart() {
-    var mob = isMobile();
-    var svg = document.getElementById('northSouthSvg');
-    var W = mob ? 480 : 920;
-    var H = mob ? 310 : 320;
-    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      document.getElementById("btn-all").addEventListener("click", function() {
+        COHORTS.forEach(function(c) { activeIds[c.id] = true; });
+        updateAll();
+      });
 
-    var padL = mob ? 42 : 65;
-    var padR = mob ? 28 : 65;
-    var padT = 28;
-    var padB = 50;
-    var plotW = W - padL - padR;
-    var plotH = H - padT - padB;
-    var maxY = 60;
+      document.getElementById("year-slider").addEventListener("input", function(e) {
+        selectedYear = parseInt(e.target.value, 10);
+        document.getElementById("year-display").textContent = selectedYear + "ό έτος";
+        renderCohortChart();
+        renderReadouts();
+      });
 
-    var decades = ['1970s', '1980s', '1990s', '2000s', '2010s'];
-    var northVal = [42, 47, 49, 48, 46];
-    var southVal = [10, 18, 30, 38, 37];
-    var grVal    = [10, 17, 30, null, null];
+      window.addEventListener("resize", function() {
+        renderCohortChart();
+        renderTrendChart();
+        renderEuropeSplitChart();
+      });
 
-    function xPos(i) { return padL + (i / (decades.length - 1)) * plotW; }
-    function yPos(v) { return padT + plotH - (v / maxY) * plotH; }
-
-    var html = '';
-
-    for (var v = 0; v <= maxY; v += 10) {
-      var y = yPos(v);
-      html += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#e2e8f0" stroke-width="1"/>';
-      html += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="12" fill="#64748b">' + v + '%</text>';
-    }
-
-    for (var d = 0; d < decades.length; d++) {
-      var x = xPos(d);
-      html += '<line x1="' + x + '" y1="' + padT + '" x2="' + x + '" y2="' + (padT + plotH) + '" stroke="#f1f5f9" stroke-width="1"/>';
-      html += '<text x="' + x + '" y="' + (padT + plotH + 22) + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">' + decades[d] + '</text>';
-    }
-
-    html += '<text x="' + (padL + plotW / 2) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="#475569">Δεκαετία τέλεσης γάμου</text>';
-    if (!mob) {
-      html += '<text x="18" y="' + (padT + plotH / 2) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#334155" transform="rotate(-90 18 ' + (padT + plotH / 2) + ')">Ποσοστό διαζυγίων (%)</text>';
-    }
-
-    // North line (Teal)
-    var nPath = '';
-    for (var i = 0; i < northVal.length; i++) {
-      nPath += (i === 0 ? 'M ' : ' L ') + xPos(i) + ' ' + yPos(northVal[i]);
-    }
-    html += '<path d="' + nPath + '" fill="none" stroke="#0d9488" stroke-width="4" stroke-dasharray="6 4" stroke-linecap="round"/>';
-    for (var i2 = 0; i2 < northVal.length; i2++) {
-      var nx = xPos(i2), ny = yPos(northVal[i2]);
-      html += '<circle cx="' + nx + '" cy="' + ny + '" r="6" fill="#0d9488" stroke="#ffffff" stroke-width="2"/>';
-      html += '<text x="' + nx + '" y="' + (ny - 12) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">' + northVal[i2] + '%</text>';
-    }
-
-    // South average line (Amber)
-    var sPath = '';
-    for (var j = 0; j < southVal.length; j++) {
-      sPath += (j === 0 ? 'M ' : ' L ') + xPos(j) + ' ' + yPos(southVal[j]);
-    }
-    html += '<path d="' + sPath + '" fill="none" stroke="#d97706" stroke-width="3.5" stroke-dasharray="3 4" stroke-linecap="round"/>';
-    for (var j2 = 0; j2 < southVal.length; j2++) {
-      var sx = xPos(j2), sy = yPos(southVal[j2]);
-      html += '<circle cx="' + sx + '" cy="' + sy + '" r="5.5" fill="#d97706" stroke="#ffffff" stroke-width="2"/>';
-      html += '<text x="' + sx + '" y="' + (sy - 12) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309">' + southVal[j2] + '%</text>';
-    }
-
-    // Greece line (Royal Blue)
-    var gPath = '';
-    for (var k = 0; k < grVal.length; k++) {
-      if (grVal[k] === null) continue;
-      gPath += (k === 0 ? 'M ' : ' L ') + xPos(k) + ' ' + yPos(grVal[k]);
-    }
-    html += '<path d="' + gPath + '" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/>';
-    for (var k2 = 0; k2 < grVal.length; k2++) {
-      if (grVal[k2] === null) continue;
-      var gx = xPos(k2), gy = yPos(grVal[k2]);
-      html += '<circle cx="' + gx + '" cy="' + gy + '" r="6" fill="#1d4ed8" stroke="#ffffff" stroke-width="2"/>';
-      html += '<text x="' + gx + '" y="' + (gy + 22) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#1e40af">' + grVal[k2] + '%</text>';
-    }
-
-    svg.innerHTML = html;
-  }
-
-  renderChips();
-  updateChart();
-  renderTrendChart();
-  renderNorthSouthChart();
-
-  window.addEventListener('resize', function() {
-    updateChart();
-    renderTrendChart();
-    renderNorthSouthChart();
-  });
-</script>
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", updateAll);
+      } else {
+        updateAll();
+      }
+    })();
+  </script>
 </body>
 </html>
