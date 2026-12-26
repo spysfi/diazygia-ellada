@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Διαζύγια στην Ελλάδα vs Ευρωπαϊκή Ένωση vs ΗΠΑ (1950s–2010s)</title>
+  <title>Διαζύγια στην Ελλάδα vs ΗΠΑ & Ευρωπαϊκή Ένωση (1950s–2010s)</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -14,9 +14,6 @@
       --el-1972: #60a5fa;
       --el-1980: #2563eb;
       --el-1990: #1e3a8a;
-      --eu-1970: #4ade80;
-      --eu-1990: #16a34a;
-      --eu-2010: #064e3b;
       --us-1950: #fda4af;
       --us-1960: #fb7185;
       --us-1970: #991b1b;
@@ -56,7 +53,7 @@
       letter-spacing: 0.4px;
     }
     h1 { font-size: 1.85rem; font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
-    header p { max-width: 720px; margin: 0 auto; color: #e2e8f0; font-size: 0.96rem; }
+    header p { max-width: 740px; margin: 0 auto; color: #e2e8f0; font-size: 0.96rem; }
 
     .summary-grid {
       display: grid;
@@ -92,6 +89,19 @@
     .card h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 6px; color: #0f172a; }
     .card-subtitle { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
 
+    .method-note {
+      background: #f8fafc;
+      border-left: 4px solid #3b82f6;
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.84rem;
+      color: #334155;
+      margin-bottom: 14px;
+    }
+
     .controls-top {
       display: flex;
       flex-wrap: wrap;
@@ -117,7 +127,6 @@
     }
     button.toggle-btn:hover { background: #e2e8f0; }
     button.toggle-btn.active-el { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
-    button.toggle-btn.active-eu { background: #15803d; color: #fff; border-color: #15803d; }
     button.toggle-btn.active-us { background: #991b1b; color: #fff; border-color: #991b1b; }
 
     .slider-box {
@@ -269,15 +278,15 @@
   <div class="container">
     <header>
       <div class="badge">Πλήρης Δημογραφική Ανάλυση &amp; Σύγκριση</div>
-      <h1>Πόσοι γάμοι καταλήγουν σε διαζύγιο;<br>Ελλάδα vs Ευρωπαϊκή Ένωση vs ΗΠΑ (1950s–2010s)</h1>
-      <p>Διαδραστική σύγκριση της έρευνας του <strong>Γιώργου Κοντογιάννη</strong> (Ελλάδα), των μέσων όρων της <strong>Ευρωπαϊκής Ένωσης (Eurostat)</strong> και των δεδομένων του <strong>Institute for Family Studies (ΗΠΑ)</strong>.</p>
+      <h1>Πόσοι γάμοι καταλήγουν σε διαζύγιο;<br>Ελλάδα vs ΗΠΑ &amp; Ευρωπαϊκή Ένωση (1950s–2010s)</h1>
+      <p>Διαδραστική σύγκριση διαμήκων κοορτών γάμων μεταξύ <strong>Ελλάδας</strong> (Γ. Κοντογιάννης) και <strong>ΗΠΑ</strong> (Institute for Family Studies), καθώς και συνολική εικόνα τάσεων σε σύγκριση με την <strong>Ευρωπαϊκή Ένωση</strong> (Eurostat).</p>
     </header>
 
     <div class="summary-grid">
       <div class="summary-card el">
         <div class="summary-title">🇬🇷 Ελλάδα (Μπλε)</div>
         <div class="summary-stat">↗ Άνοδος &amp; Σύγκλιση (10% → ~30%)</div>
-        <p>Ξεκίνησε το 1972 πολύ χαμηλότερα από τον ευρωπαϊκό μέσο όρο (10% έναντι ~20% στην ΕΕ). Μετά το συναινετικό διαζύγιο (1983), υπερδιπλασιάστηκε στο 23% (τέλη '80) και εκτιμάται ότι αγγίζει το ~30% για τα τέλη '90.</p>
+        <p>Ξεκίνησε το 1972 πολύ χαμηλότερα από τον ευρωπαϊκό μέσο όρο (10%). Μετά το συναινετικό διαζύγιο (1983), υπερδιπλασιάστηκε στο 23% (τέλη '80) και εκτιμάται ότι αγγίζει το ~30% για τα τέλη '90.</p>
       </div>
       <div class="summary-card eu">
         <div class="summary-title">🇪🇺 Ευρωπαϊκή Ένωση (Πράσινο)</div>
@@ -292,13 +301,16 @@
     </div>
 
     <div class="card">
-      <h2>1. Διάγραμμα Αθροιστικής Πιθανότητας Διαζυγίου (Ανά Έτος Γάμου)</h2>
-      <p class="card-subtitle">Κάθε καμπύλη σταματά στα <strong>πραγματικά έτη διάρκειας</strong> που έχει συμπληρώσει η αντίστοιχη γενιά γάμων μέχρι σήμερα (π.χ. 45–50 έτη για τα 1950s–1970s, 35 έτη για τα τέλη '80, 27 έτη για τα τέλη '90). Ενεργοποιήστε και τις δεκαετίες <strong>ΗΠΑ 1950s–1960s</strong> ή τις ενδιάμεσες γενιές από τα φίλτρα.</p>
+      <h2>1. Διάγραμμα Κοορτών: Αθροιστική Πιθανότητα Διαζυγίου (Ελλάδα vs ΗΠΑ)</h2>
+      <p class="card-subtitle">Άμεση σύγκριση όμοιων δημογραφικών μεγεθών (<strong>διαμήκεις κοορτές γάμων</strong>). Κάθε καμπύλη σταματά στα πραγματικά έτη διάρκειας που έχει συμπληρώσει η αντίστοιχη γενιά μέχρι σήμερα. Ενεργοποιήστε και τις δεκαετίες <strong>ΗΠΑ 1950s–1960s</strong> ή τις ενδιάμεσες γενιές από τα φίλτρα.</p>
+
+      <div class="method-note">
+        <strong>ℹ️ Μεθοδολογική ακρίβεια:</strong> Σε αυτό το διάγραμμα συγκρίνονται αποκλειστικά η <strong>Ελλάδα</strong> (Κοντογιάννης) και οι <strong>ΗΠΑ</strong> (IFS), επειδή και οι δύο μελέτες παρακολουθούν πραγματικές <em>κοορτές γάμων</em> ανά έτος διάρκειας. Η <strong>Ευρωπαϊκή Ένωση</strong> (Eurostat) καταγράφεται με ετήσιους συνθετικούς δείκτες περιόδου και παρουσιάζεται στα επόμενα συγκριτικά διαγράμματα γενικής τάσης.
+      </div>
 
       <div class="controls-top">
         <div class="btn-group">
           <button class="toggle-btn active-el" id="btn-group-el">● Ελλάδα</button>
-          <button class="toggle-btn active-eu" id="btn-group-eu">● Ε.Ε. (Μ.Ο.)</button>
           <button class="toggle-btn active-us" id="btn-group-us">● ΗΠΑ</button>
           <button class="toggle-btn" id="btn-reset">↺ Προεπιλογή (Άκρα)</button>
           <button class="toggle-btn" id="btn-all">+ Όλες οι δεκαετίες</button>
@@ -313,13 +325,12 @@
       <div class="chip-bar" id="chip-container"></div>
 
       <div class="chart-wrapper">
-        <svg id="cohort-chart" viewBox="0 0 920 440" role="img" aria-label="Διάγραμμα αθροιστικής πιθανότητας διαζυγίου"></svg>
+        <svg id="cohort-chart" viewBox="0 0 920 440" role="img" aria-label="Διάγραμμα αθροιστικής πιθανότητας διαζυγίου Ελλάδα vs ΗΠΑ"></svg>
       </div>
 
       <div class="legend-footer">
         <div class="legend-item"><span class="legend-line el"></span> Συνεχής (Μπλε): Ελλάδα (Κοντογιάννης)</div>
-        <div class="legend-item"><span class="legend-line eu"></span> Διάστικτη (Πράσινη): Ε.Ε. (Μ.Ο. Eurostat)</div>
-        <div class="legend-item"><span class="legend-line us"></span> Διακεκομμένη (Κόκκινη): ΗΠΑ (IFS)</div>
+        <div class="legend-item"><span class="legend-line us"></span> Διακεκομμένη (Κόκκινη): ΗΠΑ (Institute for Family Studies)</div>
       </div>
 
       <div class="readout-grid" id="readout-grid"></div>
@@ -335,7 +346,7 @@
 
       <div class="legend-footer">
         <div class="legend-item"><span class="legend-line us"></span> ΗΠΑ (Άνοδος '50s–'70s, Πτώση έκτοτε)</div>
-        <div class="legend-item"><span class="legend-line eu"></span> Ε.Ε. Μ.Ο. (Σταθεροποίηση ~40%)</div>
+        <div class="legend-item"><span class="legend-line eu"></span> Ε.Ε. Μ.Ο. (Συνθετικοί δείκτες Eurostat ~40%)</div>
         <div class="legend-item"><span class="legend-line el"></span> Ελλάδα (Ανοδική σύγκλιση 10% → 23% → ~30%)</div>
       </div>
     </div>
@@ -381,9 +392,9 @@
           <thead>
             <tr>
               <th>Δεκαετία Γάμου</th>
-              <th>🇬🇷 Ελλάδα (Κοντογιάννης)</th>
-              <th>🇪🇺 Ευρωπαϊκή Ένωση (Μ.Ο. Eurostat)</th>
-              <th>🇺🇸 ΗΠΑ (IFS)</th>
+              <th>🇬🇷 Ελλάδα (Κοορτές Κοντογιάννη)</th>
+              <th>🇪🇺 Ευρωπαϊκή Ένωση (Δείκτες Eurostat)</th>
+              <th>🇺🇸 ΗΠΑ (Κοορτές IFS)</th>
             </tr>
           </thead>
           <tbody>
@@ -420,13 +431,13 @@
             <tr>
               <td><strong>2000s</strong></td>
               <td><em>Δεν έχει ολοκληρωθεί στη μελέτη.</em></td>
-              <td><strong>~42%</strong> (προβολή). Κορύφωση ευρωπαϊκού μέσου όρου.</td>
+              <td><strong>~42%</strong>. Κορύφωση ευρωπαϊκού μέσου όρου.</td>
               <td><strong>~40%</strong> (προβολή). Πτώση στα επίπεδα του 1960.</td>
             </tr>
             <tr>
               <td><strong>2010s</strong></td>
               <td><em>Δεν έχει ολοκληρωθεί στη μελέτη.</em></td>
-              <td><strong>~40%</strong> (προβολή / ~17% στα 10 έτη). Σταθεροποίηση.</td>
+              <td><strong>~40%</strong> (37%–56% Β. Ευρώπη / 30%–50% Νότος).</td>
               <td><strong>~34%</strong> (18% στα 10 έτη). Χαμηλό 60ετίας.</td>
             </tr>
           </tbody>
@@ -459,10 +470,6 @@
         { id: "el1972", country: "el", label: "Ελλάδα: Γάμοι 1972", shortLabel: "ΕΛ 1972 (10%)", ultimate: 10.3, rate: 0.105, maxYear: 50, color: "#60a5fa", dash: "", defaultOn: true, note: "Πραγματική κοορτή 1972: 1.034‰" },
         { id: "el1980", country: "el", label: "Ελλάδα: Τέλη 1980", shortLabel: "ΕΛ '80s (23%)", ultimate: 23.0, rate: 0.098, maxYear: 38, color: "#2563eb", dash: "", defaultOn: false, note: "Κοορτή 1988: 2.275‰ (38 έτη)" },
         { id: "el1990", country: "el", label: "Ελλάδα: Τέλη 1990", shortLabel: "ΕΛ '90s (~30% προβ.)", ultimate: 30.0, rate: 0.095, maxYear: 27, color: "#1e3a8a", dash: "", defaultOn: true, note: "Εκτίμηση τελικής έντασης ~30% (27 έτη)" },
-
-        { id: "eu1970", country: "eu", label: "Ε.Ε.: 1970s (Μ.Ο.)", shortLabel: "ΕΕ 1970s (~20%)", ultimate: 20.0, rate: 0.115, maxYear: 50, color: "#4ade80", dash: "2,4", defaultOn: true, note: "Μ.Ο. ΕΕ 1970s (Βορράς 42% / Νότος 10%)" },
-        { id: "eu1990", country: "eu", label: "Ε.Ε.: 1990s (Μ.Ο.)", shortLabel: "ΕΕ 1990s (~39%)", ultimate: 39.0, rate: 0.105, maxYear: 30, color: "#16a34a", dash: "2,4", defaultOn: false, note: "Μ.Ο. ΕΕ 1990s (30 έτη παρατήρησης)" },
-        { id: "eu2010", country: "eu", label: "Ε.Ε.: 2010s (Μ.Ο.)", shortLabel: "ΕΕ 2010s", ultimate: 40.0, rate: 0.092, maxYear: 14, color: "#064e3b", dash: "2,4", defaultOn: true, note: "Μ.Ο. ΕΕ 2010s (14 έτη παρατήρησης)" },
 
         { id: "us1950", country: "us", label: "ΗΠΑ: 1950s", shortLabel: "ΗΠΑ 1950s (30%)", ultimate: 30.0, rate: 0.068, maxYear: 50, color: "#fda4af", dash: "7,4", defaultOn: false, note: "IFS: 30% στα 50 έτη" },
         { id: "us1960", country: "us", label: "ΗΠΑ: 1960s", shortLabel: "ΗΠΑ 1960s (42%)", ultimate: 42.0, rate: 0.080, maxYear: 50, color: "#fb7185", dash: "7,4", defaultOn: false, note: "IFS: 42% στα 50 έτη" },
@@ -502,7 +509,7 @@
         container.innerHTML = "";
         var lbl = document.createElement("span");
         lbl.className = "chip-label";
-        lbl.textContent = "Επιλογή καμπυλών:";
+        lbl.textContent = "Επιλογή κοορτών:";
         container.appendChild(lbl);
 
         COHORTS.forEach(function(c) {
@@ -563,7 +570,7 @@
           svg.appendChild(xt);
         });
 
-        var xTitle = svgEl("text", { x: pad.left + plotW / 2, y: H - 10, "text-anchor": "middle", fill: "#334155", "font-size": mob ? 13 : 13, "font-weight": "700" });
+        var xTitle = svgEl("text", { x: pad.left + plotW / 2, y: H - 10, "text-anchor": "middle", fill: "#334155", "font-size": 13, "font-weight": "700" });
         xTitle.textContent = "Έτη διάρκειας γάμου";
         svg.appendChild(xTitle);
 
@@ -770,10 +777,8 @@
 
       function updateGroupButtons() {
         var elOn = COHORTS.some(function(c) { return c.country === "el" && activeIds[c.id]; });
-        var euOn = COHORTS.some(function(c) { return c.country === "eu" && activeIds[c.id]; });
         var usOn = COHORTS.some(function(c) { return c.country === "us" && activeIds[c.id]; });
         document.getElementById("btn-group-el").className = "toggle-btn" + (elOn ? " active-el" : "");
-        document.getElementById("btn-group-eu").className = "toggle-btn" + (euOn ? " active-eu" : "");
         document.getElementById("btn-group-us").className = "toggle-btn" + (usOn ? " active-us" : "");
       }
 
@@ -789,12 +794,6 @@
       document.getElementById("btn-group-el").addEventListener("click", function() {
         var anyOn = COHORTS.some(function(c) { return c.country === "el" && activeIds[c.id]; });
         COHORTS.forEach(function(c) { if (c.country === "el") activeIds[c.id] = anyOn ? false : c.defaultOn; });
-        updateAll();
-      });
-
-      document.getElementById("btn-group-eu").addEventListener("click", function() {
-        var anyOn = COHORTS.some(function(c) { return c.country === "eu" && activeIds[c.id]; });
-        COHORTS.forEach(function(c) { if (c.country === "eu") activeIds[c.id] = anyOn ? false : c.defaultOn; });
         updateAll();
       });
 
